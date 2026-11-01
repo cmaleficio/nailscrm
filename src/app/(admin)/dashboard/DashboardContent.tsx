@@ -50,6 +50,18 @@ type Props = {
   canMergeClients?: boolean;
 };
 
+function generateMonthOptions(): { value: string; label: string }[] {
+  const now = new Date();
+  const options: { value: string; label: string }[] = [];
+  for (let i = -12; i <= 12; i++) {
+    const d = new Date(now.getFullYear(), now.getMonth() + i, 1);
+    const value = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+    const label = d.toLocaleString("es-ES", { month: "short", year: "numeric", timeZone: "UTC" }).toLowerCase();
+    options.push({ value, label });
+  }
+  return options;
+}
+
 const WEEKDAYS = ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"];
 
 function datesOfWeek(from: Date): Date[] {
@@ -109,6 +121,10 @@ export function DashboardContent({ today, canMergeClients = false }: Props) {
   const [waitlist, setWaitlist] = useState<WaitlistEntry[]>([]);
   const [summaryList, setSummaryList] = useState<Appointment[]>([]);
   const [summaryTotalRevenue, setSummaryTotalRevenue] = useState(0);
+  const [monthFilter, setMonthFilter] = useState<string>(() => {
+    const now = new Date();
+    return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
+  });
   const [pendingList, setPendingList] = useState<Appointment[]>([]);
   const lightbox = usePhotoLightbox();
 
@@ -143,13 +159,13 @@ export function DashboardContent({ today, canMergeClients = false }: Props) {
   }, []);
 
   const fetchSummary = useCallback(async () => {
-    const res = await fetch("/api/appointments?all=1");
+    const res = await fetch(`/api/appointments?all=1&month=${encodeURIComponent(monthFilter)}`);
     const data = await res.json();
     if (res.ok) {
       setSummaryList(Array.isArray(data) ? data : []);
       setSummaryTotalRevenue(Array.isArray(data) ? data.reduce((sum: number, appt: Appointment) => sum + (appt.servicePrice || 0), 0) : 0);
     }
-  }, []);
+  }, [monthFilter]);
 
   const fetchPending = useCallback(async () => {
     const res = await fetch("/api/appointments?pendingOnly=1");
@@ -168,7 +184,7 @@ export function DashboardContent({ today, canMergeClients = false }: Props) {
     if (view === "pending") {
       fetchPending();
     }
-  }, [view, fetchSummary, fetchPending]);
+  }, [view, monthFilter, fetchSummary, fetchPending]);
 
   useEffect(() => {
     setMounted(true);
@@ -673,21 +689,42 @@ export function DashboardContent({ today, canMergeClients = false }: Props) {
 
       {view === "summary" && (
         <div>
-          <div className="mb-4 grid grid-cols-2 gap-4 sm:grid-cols-2">
+          <div className="mb-4 flex items-center gap-3">
+            <label htmlFor="month-filter" className="text-sm font-medium text-gray-700">Mes</label>
+            <select
+              id="month-filter"
+              value={monthFilter}
+              onChange={(e) => setMonthFilter(e.target.value)}
+              className="rounded-lg border border-gray-200 bg-white px-3 py-1.5 text-sm text-gray-700 shadow-sm focus:outline-none focus:ring-2 focus:ring-pink-main"
+            >
+              {generateMonthOptions().map((opt) => (
+                <option key={opt.value} value={opt.value}>
+                  {opt.label}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div className="mb-4 grid grid-cols-3 gap-4">
             <div className="rounded-xl border border-gray-200 bg-white p-4">
-              <p className="text-xs font-medium uppercase text-gray-500">Ingresos estimados</p>
+              <p className="text-xs font-medium uppercase text-gray-500">Ingresos estimados del mes</p>
               <p className="mt-1 text-2xl font-bold text-pink-600">${summaryTotalRevenue.toFixed(2)}</p>
               <p className="mt-1 text-xs text-gray-400">Suma de precios de servicios</p>
             </div>
             <div className="rounded-xl border border-gray-200 bg-white p-4">
-              <p className="text-xs font-medium uppercase text-gray-500">Clientes pendientes</p>
-              <p className="mt-1 text-2xl font-bold text-pink-600">{summaryList.length}</p>
+              <p className="text-xs font-medium uppercase text-gray-500">Clientes Pendientes</p>
+              <p className="mt-1 text-2xl font-bold text-pink-600">{summaryList.filter((a) => a.status === "pending" || a.status === "confirmed").length}</p>
               <p className="mt-1 text-xs text-gray-400">Citas activas</p>
+            </div>
+            <div className="rounded-xl border border-gray-200 bg-white p-4">
+              <p className="text-xs font-medium uppercase text-gray-500">Clientes Atendidos</p>
+              <p className="mt-1 text-2xl font-bold text-pink-600">{summaryList.filter((a) => a.status === "completed").length}</p>
+              <p className="mt-1 text-xs text-gray-400">Completadas</p>
             </div>
           </div>
 
           <h2 className="mb-3 text-sm font-medium text-gray-500">
-            Todas las citas (próximas → lejanas)
+            Citas del mes: {generateMonthOptions().find((o) => o.value === monthFilter)?.label || monthFilter}
           </h2>
           {summaryList.length === 0 ? (
             <div className="rounded-xl border-2 border-dashed border-gray-200 p-12 text-center">
