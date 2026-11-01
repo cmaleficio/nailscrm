@@ -24,6 +24,16 @@ export async function GET(req: NextRequest) {
   const date = searchParams.get("date");
   const all = searchParams.get("all");
   const pendingOnly = searchParams.get("pendingOnly");
+  const month = searchParams.get("month");
+  const monthPattern = /^\d{4}-\d{2}$/;
+  let monthStart: number | null = null;
+  let monthEnd: number | null = null;
+  if (month && monthPattern.test(month)) {
+    monthStart = dateToDayStartTs(month + "-01");
+    const nextMonth = new Date(month + "-01T00:00:00-04:00");
+    nextMonth.setMonth(nextMonth.getMonth() + 1);
+    monthEnd = Math.floor(nextMonth.getTime() / 1000);
+  }
 
   if (pendingOnly === "1" && !(await hasPermission(session, "appointments"))) {
     return NextResponse.json({ error: "No autorizado" }, { status: 401 });
@@ -51,7 +61,7 @@ export async function GET(req: NextRequest) {
     )
     .where(ne(schema.appointments.status, "cancelled"));
 
-  let appointments;
+  let appointments: any[] = [];
   if (pendingOnly === "1") {
     const dayStart = dateToDayStartTs(todayStr());
     const pendingQuery = db
@@ -85,8 +95,70 @@ export async function GET(req: NextRequest) {
       .orderBy(sql`${schema.appointments.startTime} ASC`);
     appointments = pendingQuery.all();
   } else if (all === "1") {
-    appointments = baseQuery.orderBy(sql`${schema.appointments.startTime} ASC`).all();
-  } else if (!date) {
+    if (monthStart !== null) {
+      const monthAllQuery = db
+        .select({
+          id: schema.appointments.id,
+          startTime: schema.appointments.startTime,
+          endTime: schema.appointments.endTime,
+          status: schema.appointments.status,
+          referencePhotoUrl: schema.appointments.referencePhotoUrl,
+          clientName: schema.users.name,
+          clientId: schema.users.id,
+          clientPhone: schema.users.phone,
+          serviceName: schema.services.name,
+          serviceId: schema.services.id,
+          isGroup: schema.services.isGroup,
+        })
+        .from(schema.appointments)
+        .innerJoin(schema.users, eq(schema.appointments.clientId, schema.users.id))
+        .innerJoin(
+          schema.services,
+          eq(schema.appointments.serviceId, schema.services.id)
+        )
+        .where(
+          and(
+            ne(schema.appointments.status, "cancelled"),
+            gte(schema.appointments.startTime, monthStart),
+            lt(schema.appointments.startTime, monthEnd!)
+          )
+        )
+        .orderBy(sql`${schema.appointments.startTime} ASC`);
+      appointments = monthAllQuery.all();
+    } else {
+      appointments = baseQuery.orderBy(sql`${schema.appointments.startTime} ASC`).all();
+    }
+  } else if (monthStart !== null) {
+    const monthQuery = db
+      .select({
+        id: schema.appointments.id,
+        startTime: schema.appointments.startTime,
+        endTime: schema.appointments.endTime,
+        status: schema.appointments.status,
+        referencePhotoUrl: schema.appointments.referencePhotoUrl,
+        clientName: schema.users.name,
+        clientId: schema.users.id,
+        clientPhone: schema.users.phone,
+        serviceName: schema.services.name,
+        serviceId: schema.services.id,
+        isGroup: schema.services.isGroup,
+      })
+      .from(schema.appointments)
+      .innerJoin(schema.users, eq(schema.appointments.clientId, schema.users.id))
+      .innerJoin(
+        schema.services,
+        eq(schema.appointments.serviceId, schema.services.id)
+      )
+      .where(
+        and(
+          ne(schema.appointments.status, "cancelled"),
+          gte(schema.appointments.startTime, monthStart),
+          lt(schema.appointments.startTime, monthEnd!)
+        )
+      )
+      .orderBy(sql`${schema.appointments.startTime} ASC`);
+    appointments = monthQuery.all();
+  } else if (!date && monthStart === null) {
     return NextResponse.json({ error: "date is required (or use all=1)" }, { status: 400 });
   } else {
     const dateObj = new Date(date + "T00:00:00-04:00");
