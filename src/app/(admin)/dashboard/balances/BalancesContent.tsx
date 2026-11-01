@@ -818,7 +818,7 @@ const statusBadgeClass = (status: string) => {
                                 clientId: p.userId,
                                 clientName: clients.find((c) => c.clientId === p.userId)?.name ?? p.userId,
                                 balanceUsd: null,
-                                appointments: [],
+                                appointments: clients.find((c) => c.clientId === p.userId) ? appointmentsFromItems(clients.find((c) => c.clientId === p.userId)?.items ?? []) : [],
                                 lockAmount: false,
                               });
                             }}
