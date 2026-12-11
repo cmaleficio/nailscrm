@@ -19,8 +19,10 @@ const NAV_ITEMS: { href: string; label: string; icon: string; perm?: string; exa
   { href: "/dashboard/exchange-rates", label: "Tasas", icon: "💵", perm: "exchangeRates" },
   { href: "/dashboard/services", label: "Servicios", icon: "💅", perm: "services" },
   { href: "/dashboard/gallery", label: "Muro", icon: "🖼️", perm: "gallery" },
+  { href: "/dashboard/reviews", label: "Reseñas", icon: "⭐", perm: "reviews" },
   { href: "/dashboard/legal", label: "Legal", icon: "📜", perm: "legalSettings" },
   { href: "/dashboard/activity", label: "Actividad", icon: "🧾", perm: "activityLog" },
+  { href: "/dashboard/promotions", label: "Promociones", icon: "🎁", perm: "promotions" },
   { href: "/dashboard/admin-users", label: "Admins", icon: "🛢️", perm: "adminUsers" },
 ];
 

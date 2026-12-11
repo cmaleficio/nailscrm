@@ -8,6 +8,7 @@ import { logActivity } from "@/lib/audit";
 const DEFAULTS: Record<string, string> = {
   name: "DreamNails Studio",
   logo_url: "",
+  gallery_image_fit: "cover",
 };
 
 function getAll(): Record<string, string> {
@@ -46,7 +47,7 @@ export async function PUT(req: NextRequest) {
   }
 
   const body = await req.json();
-  const { name, logo_url } = body as { name?: string; logo_url?: string };
+  const { name, logo_url, gallery_image_fit } = body as { name?: string; logo_url?: string; gallery_image_fit?: string };
 
   if (name !== undefined) {
     const trimmed = name.trim();
@@ -60,11 +61,19 @@ export async function PUT(req: NextRequest) {
     set("logo_url", logo_url.trim());
   }
 
+  if (gallery_image_fit !== undefined) {
+    if (gallery_image_fit === "cover" || gallery_image_fit === "contain") {
+      set("gallery_image_fit", gallery_image_fit);
+    } else {
+      return NextResponse.json({ error: "Valor de gallery_image_fit no válido" }, { status: 400 });
+    }
+  }
+
   logActivity(db, {
     entity: "brand_settings",
     action: "update",
     label: "Identidad del salón actualizada",
-    metadata: { name, logo_url },
+    metadata: { name, logo_url, gallery_image_fit },
     actorId: session?.user?.id,
     actorName: session?.user?.name ?? null,
   });

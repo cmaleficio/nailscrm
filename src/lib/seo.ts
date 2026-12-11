@@ -12,12 +12,14 @@ export type PublicRoute = {
  * además vale como resultado de búsqueda. La lista es cerrada a propósito: el
  * muro de inspiración vive dentro de `/` (no hay `/gallery` público) y los
  * servicios son un modal sobre `/` (no hay `/services/[id]`), así que no hay
- * nada dinámico que enumerar. El único tramo parametrizado, `/review/[id]`,
+ * nada dinámico que enumerar. `/reviews` es la página de reseñas aprobadas,
+ * contenido público con valor SEO. El único tramo parametrizado, `/review/[id]`,
  * queda fuera: sus ids son UUID y la URL es un token, no contenido.
  */
 export const PUBLIC_INDEXABLE_ROUTES: PublicRoute[] = [
   { path: "/", changeFrequency: "weekly", priority: 1.0 },
   { path: "/book", changeFrequency: "weekly", priority: 0.9 },
+  { path: "/reviews", changeFrequency: "weekly", priority: 0.6 },
   { path: "/condiciones", changeFrequency: "yearly", priority: 0.3 },
   { path: "/politicas", changeFrequency: "yearly", priority: 0.3 },
 ];

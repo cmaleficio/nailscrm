@@ -75,6 +75,12 @@ export function AppointmentCard({
         >
           <p className="font-medium text-gray-900 truncate">{clientName}</p>
           <p className="text-sm text-gray-500 truncate">{serviceName}</p>
+          <p className="text-[11px] text-gray-400 truncate">
+            {new Intl.DateTimeFormat("es-ES", {
+              dateStyle: "medium",
+              timeZone: "America/Caracas",
+            }).format(new Date(startTime * 1000))}
+          </p>
         </button>
         {isGroup && (
           <p className="mt-1">

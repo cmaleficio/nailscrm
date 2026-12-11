@@ -75,6 +75,15 @@ export const appointments = sqliteTable(
     sharedToGallery: integer("shared_to_gallery").default(0),
     reviewRating: integer("review_rating"),
     reviewText: text("review_text"),
+    /**
+     * Estado de moderación de la reseña: 'pending' (recién enviada por la
+     * clienta), 'approved' (visible en el muro público y /reviews) o
+     * 'rejected' (ocultada por el admin). La columna `is_approved` (0/1) que
+     * existió antes se quedó corta: no distinguía pendiente de rechazada.
+     * El ALTER la dejó en la base de datos como columna huérfana; ya no se
+     * lee ni se escribe.
+     */
+    reviewStatus: text("review_status"),
     googleEventIdClient: text("google_event_id_client"),
     googleEventIdAdmin: text("google_event_id_admin"),
     createdAt: integer("created_at"),
@@ -120,6 +129,8 @@ export const servicePurchases = sqliteTable("service_purchases", {
   serviceName: text("service_name").notNull(),
   serviceDescription: text("service_description"),
   servicePrice: real("service_price").notNull(),
+  listPrice: real("list_price"),
+  discountUsd: real("discount_usd").notNull().default(0),
   serviceDurationMins: integer("service_duration_mins").notNull(),
   isPrimary: integer("is_primary").notNull().default(1),
   financialStatus: text("financial_status")
@@ -410,6 +421,26 @@ export const appointmentUsage = sqliteTable(
   (t) => [uniqueIndex("appointment_usage_unique_idx").on(t.appointmentId, t.inventoryItemId)]
 );
 
+export const servicePurchasePhotos = sqliteTable("service_purchase_photos", {
+  id: text("id").primaryKey(),
+  purchaseId: text("purchase_id").notNull().references(() => servicePurchases.id, { onDelete: "cascade" }),
+  url: text("url").notNull(),
+  position: integer("position").notNull().default(0),
+  kind: text("kind").notNull().default("final"),
+  createdAt: integer("created_at"),
+});
+
+export const servicePurchaseUsage = sqliteTable(
+  "service_purchase_usage",
+  {
+    id: text("id").primaryKey(),
+    purchaseId: text("purchase_id").notNull().references(() => servicePurchases.id, { onDelete: "cascade" }),
+    inventoryItemId: text("inventory_item_id").notNull().references(() => inventoryItems.id),
+    quantity: real("quantity").notNull().default(1),
+  },
+  (t) => [uniqueIndex("service_purchase_usage_unique_idx").on(t.purchaseId, t.inventoryItemId)]
+);
+
 export const courseEnrollments = sqliteTable(
   "course_enrollments",
   {
@@ -543,3 +574,155 @@ export const backupRuns = sqliteTable("backup_runs", {
   durationMs: integer("duration_ms"),
   triggeredBy: text("triggered_by").references(() => users.id),
 });
+
+/**
+ * Promociones y descuentos
+ */
+export const promotions = sqliteTable(
+  "promotions",
+  {
+    id: text("id").primaryKey(),
+    name: text("name").notNull(),
+    description: text("description"),
+    kind: text("kind")
+      .$type<"date" | "code" | "loyalty_visits" | "loyalty_spend">()
+      .notNull(),
+    discountType: text("discount_type").$type<"percent" | "fixed">().notNull(),
+    discountValue: real("discount_value").notNull(),
+    maxDiscountUsd: real("max_discount_usd"),
+    minPurchaseUsd: real("min_purchase_usd"),
+    startsOn: text("starts_on"),
+    endsOn: text("ends_on"),
+    weekdays: text("weekdays"),
+    // threshold sirve para los dos tipos de lealtad: visits (entero) y spend (real)
+    threshold: real("threshold"),
+    countHistory: integer("count_history").default(0),
+    rewardValidDays: integer("reward_valid_days"),
+    maxRewardsPerClient: integer("max_rewards_per_client"),
+    // Campos para tipo 'code'
+    codePrefix: text("code_prefix"),
+    codeMaxUses: integer("code_max_uses"),
+    codeMaxUsesPerClient: integer("code_max_uses_per_client"),
+    codeExpiresOn: text("code_expires_on"),
+    serviceScope: text("service_scope").notNull().default("all"),
+    stackable: integer("stackable").default(0),
+    priority: integer("priority").default(0),
+    isActive: integer("is_active").default(1),
+    createdBy: text("created_by").references(() => users.id),
+    createdAt: integer("created_at"),
+    updatedAt: integer("updated_at"),
+  },
+  (t) => [index("promotions_kind_idx").on(t.kind)]
+);
+
+export const promotionServices = sqliteTable(
+  "promotion_services",
+  {
+    promotionId: text("promotion_id")
+      .notNull()
+      .references(() => promotions.id, { onDelete: "cascade" }),
+    serviceId: text("service_id")
+      .notNull()
+      .references(() => services.id, { onDelete: "cascade" }),
+  },
+  (t) => [primaryKey({ columns: [t.promotionId, t.serviceId] })]
+);
+
+export const promotionCodes = sqliteTable(
+  "promotion_codes",
+  {
+    id: text("id").primaryKey(),
+    promotionId: text("promotion_id")
+      .notNull()
+      .references(() => promotions.id, { onDelete: "cascade" }),
+    code: text("code").notNull().unique(),
+    clientId: text("client_id").references(() => users.id, {
+      onDelete: "cascade",
+    }),
+    maxUses: integer("max_uses"),
+    maxUsesPerClient: integer("max_uses_per_client").default(1),
+    expiresOn: text("expires_on"),
+    isActive: integer("is_active").default(1),
+    note: text("note"),
+    createdBy: text("created_by").references(() => users.id),
+    createdAt: integer("created_at"),
+  },
+  (t) => [
+    index("promotion_codes_promotion_idx").on(t.promotionId),
+    index("promotion_codes_client_idx").on(t.clientId),
+  ]
+);
+
+export const clientRewards = sqliteTable(
+  "client_rewards",
+  {
+    id: text("id").primaryKey(),
+    clientId: text("client_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    promotionId: text("promotion_id")
+      .notNull()
+      .references(() => promotions.id, { onDelete: "restrict" }),
+    cycleIndex: integer("cycle_index").notNull(),
+    discountType: text("discount_type").$type<"percent" | "fixed">().notNull(),
+    discountValue: real("discount_value").notNull(),
+    maxDiscountUsd: real("max_discount_usd"),
+    minPurchaseUsd: real("min_purchase_usd"),
+    serviceIds: text("service_ids"),
+    triggerValue: real("trigger_value"),
+    earnedAt: integer("earned_at"),
+    expiresAt: integer("expires_at"),
+    voidedAt: integer("voided_at"),
+    voidedBy: text("voided_by").references(() => users.id),
+    voidReason: text("void_reason"),
+  },
+  (t) => [
+    uniqueIndex("client_rewards_unique_idx").on(
+      t.promotionId,
+      t.clientId,
+      t.cycleIndex
+    ),
+    index("client_rewards_client_idx").on(t.clientId),
+    index("client_rewards_promotion_idx").on(t.promotionId),
+  ]
+);
+
+export const promotionRedemptions = sqliteTable(
+  "promotion_redemptions",
+  {
+    id: text("id").primaryKey(),
+    promotionId: text("promotion_id")
+      .notNull()
+      .references(() => promotions.id, { onDelete: "restrict" }),
+    source: text("source").$type<"date" | "code" | "reward">().notNull(),
+    codeId: text("code_id").references(() => promotionCodes.id, {
+      onDelete: "restrict",
+    }),
+    rewardId: text("reward_id").references(() => clientRewards.id, {
+      onDelete: "restrict",
+    }),
+    clientId: text("client_id")
+      .notNull()
+      .references(() => users.id),
+    appointmentId: text("appointment_id").references(() => appointments.id, {
+      onDelete: "cascade",
+    }),
+    purchaseId: text("purchase_id")
+      .notNull()
+      .references(() => servicePurchases.id, { onDelete: "cascade" }),
+    listPriceUsd: real("list_price_usd").notNull(),
+    discountUsd: real("discount_usd").notNull(),
+    createdBy: text("created_by").references(() => users.id),
+    createdAt: integer("created_at"),
+  },
+  (t) => [
+    uniqueIndex("promotion_redemptions_unique_idx").on(
+      t.purchaseId,
+      t.promotionId
+    ),
+    index("promotion_redemptions_client_idx").on(t.clientId),
+    index("promotion_redemptions_promotion_idx").on(t.promotionId),
+    index("promotion_redemptions_code_idx").on(t.codeId),
+    index("promotion_redemptions_reward_idx").on(t.rewardId),
+  ]
+);

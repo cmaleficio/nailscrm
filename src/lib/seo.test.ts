@@ -34,10 +34,11 @@ describe("invariante: ninguna ruta indexable puede estar bloqueada", () => {
 describe("buildSitemap", () => {
   const sitemap = buildSitemap(ORIGIN);
 
-  it("devuelve las 4 rutas públicas con valor SEO", () => {
+  it("devuelve las 5 rutas públicas con valor SEO", () => {
     expect(sitemap.map((entry) => entry.url)).toEqual([
       `${ORIGIN}/`,
       `${ORIGIN}/book`,
+      `${ORIGIN}/reviews`,
       `${ORIGIN}/condiciones`,
       `${ORIGIN}/politicas`,
     ]);

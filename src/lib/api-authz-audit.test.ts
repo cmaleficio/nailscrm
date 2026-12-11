@@ -36,6 +36,8 @@ const PUBLIC_ROUTES = new Set([
   "legal/privacy",
   "legal/terms",
   "exchange-rate/current",
+  // Promociones: consulta pública de descuentos disponibles (requiere sesión para códigos/recompensas).
+  "promotions/check",
   // Autenticación.
   "auth/register",
   "auth/[...nextauth]",
@@ -44,6 +46,8 @@ const PUBLIC_ROUTES = new Set([
   "risc/events",
   // La URL es un token de la cita, no contenido: sin sesión y con `noindex`.
   "appointments/[id]/review",
+  // Reseñas aprobadas: el muro público y /reviews las consumen sin sesión.
+  "reviews",
 ]);
 
 /**
@@ -72,6 +76,12 @@ const ADMIN_ONLY_TABLES = [
   "courseEnrollments",
   "cancelledAppointments",
   "blockouts",
+  // Promociones
+  "promotions",
+  "promotionServices",
+  "promotionCodes",
+  "clientRewards",
+  "promotionRedemptions",
 ];
 
 const TOUCHES_DB = /\bdb\.(select|insert|update|delete|transaction)\b/;

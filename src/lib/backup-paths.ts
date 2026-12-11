@@ -1,7 +1,7 @@
 ﻿import { resolve, join, normalize } from 'path';
 import { mkdirSync, existsSync } from 'fs';
 
-const BASE = 'C:\\Users\\Cmarffisis\\CODE\\backups\\StudioDreamNails';
+const BASE = process.env.BACKUP_BASE_DIR || 'C:\\Users\\Cmarffisis\\CODE\\backups\\StudioDreamNails';
 
 export function getBasePath() {
   return BASE;

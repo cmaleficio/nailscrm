@@ -1,4 +1,4 @@
-﻿export const PERMISSION_KEYS = [
+export const PERMISSION_KEYS = [
   "appointments",
   "clients",
   "balances",
@@ -18,7 +18,9 @@
   "paymentApproval",
   "activityLog",
   "mergeClients",
+  "reviews",
   "backups",
+  "promotions",
 ] as const;
 
 export type PermissionKey = (typeof PERMISSION_KEYS)[number];
@@ -77,12 +79,16 @@ export const PERMISSION_LABELS: Record<string, string> = {
   workingHours: "Horarios",
   exchangeRates: "Tasas",
   legalSettings: "Legal",
-  navigation: "NavegaciÃ³n",
+  navigation: "Navegación",
   services: "Servicios",
-  gallery: "Muro de inspiraciÃ³n",
-  adminUsers: "GestiÃ³n de admins",
+  gallery: "Muro de inspiración",
+  adminUsers: "Gestión de admins",
   paymentApproval: "Aprobar pagos",
   activityLog: "Log de actividad",
   mergeClients: "Fusionar clientes",
-  backups: "Respaldos y restauración",
+  reviews: "Reseas",
+  backups: "Respaldos y restauraci.n",
+  promotions: "Promociones",
 };
+
+

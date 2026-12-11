@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { FilterPills } from "./FilterPills";
 import { PhotoLightbox, usePhotoLightbox, type LightboxPhoto } from "./PhotoLightbox";
+import { useGalleryImageFit } from "@/lib/brand-client";
 
 type GalleryItem = {
   id: string;
@@ -28,6 +29,7 @@ export function GalleryGrid() {
   const [loading, setLoading] = useState(false);
   const [activeFilter, setActiveFilter] = useState("");
   const lightbox = usePhotoLightbox();
+  const imageFit = useGalleryImageFit();
   const sentinelRef = useRef<HTMLDivElement | null>(null);
   const seenIdsRef = useRef<Set<string>>(new Set());
 
@@ -97,6 +99,22 @@ export function GalleryGrid() {
 
   // El visor navega sobre un snapshot de lo cargado, así que abrir una foto
   // antes de que termine el scroll infinito no pierde la lista actual.
+  const dynamicFilters = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const item of items) {
+      if (item.serviceName) {
+        counts.set(item.serviceName, (counts.get(item.serviceName) ?? 0) + 1);
+      }
+    }
+    const sorted = [...counts.entries()]
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 7);
+    return [
+      { key: "", label: "Todas" },
+      ...sorted.map(([key]) => ({ key, label: key })),
+    ];
+  }, [items]);
+
   const galleryPhotos = useMemo<LightboxPhoto[]>(
     () =>
       items.map((item) => ({
@@ -110,7 +128,7 @@ export function GalleryGrid() {
   if (items.length === 0 && !loading) {
     return (
       <div>
-        <FilterPills activeFilter={activeFilter} onFilterChange={setActiveFilter} />
+        <FilterPills activeFilter={activeFilter} onFilterChange={setActiveFilter} filters={dynamicFilters} />
         <p className="mt-8 text-center text-sm text-gray-400">
           Aún no hay fotos compartidas
         </p>
@@ -120,7 +138,7 @@ export function GalleryGrid() {
 
   return (
     <div>
-      <FilterPills activeFilter={activeFilter} onFilterChange={setActiveFilter} />
+      <FilterPills activeFilter={activeFilter} onFilterChange={setActiveFilter} filters={dynamicFilters} />
       <div className="mt-6 columns-2 gap-3 sm:columns-3">
         {items.map((item, index) => (
           <button
@@ -128,21 +146,21 @@ export function GalleryGrid() {
             onClick={() => lightbox.open(galleryPhotos, index)}
             className="mb-3 block w-full cursor-zoom-in break-inside-avoid overflow-hidden rounded-xl bg-gray-soft text-left transition-shadow hover:shadow-md"
           >
-            <div className="relative aspect-square">
+            <div className="relative w-full overflow-hidden rounded-xl bg-gray-soft" style={{ paddingTop: '133.333%' }}>
               <Image
                 fill
                 sizes="(max-width: 640px) 50vw, 33vw"
                 src={item.url}
                 alt={item.clientName ? `Uñas de ${item.clientName}` : "Inspiración de uñas"}
-                className="object-cover"
+                className={`absolute inset-0 ${imageFit === "contain" ? "object-contain" : "object-cover"}`}
               />
             </div>
             <div className="p-3">
-              <p className="text-sm font-medium text-gray-900">
+              <p className="line-clamp-1 text-sm font-medium text-gray-900">
                 {item.clientName ?? item.serviceName ?? "Inspiración"}
               </p>
               {item.clientName && item.serviceName && (
-                <p className="text-xs text-gray-500">{item.serviceName}</p>
+                <p className="line-clamp-1 text-xs text-gray-500">{item.serviceName}</p>
               )}
             </div>
           </button>

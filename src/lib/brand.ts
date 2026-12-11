@@ -3,6 +3,7 @@ import { db, schema } from "@/db/index";
 const DEFAULTS: Record<string, string> = {
   name: "DreamNails Studio",
   logo_url: "",
+  gallery_image_fit: "cover",
 };
 
 export function getBrandSettings(): Record<string, string> {
@@ -20,4 +21,9 @@ export function getSalonName(): string {
 
 export function getSalonLogo(): string {
   return getBrandSettings().logo_url || "";
+}
+
+export function getGalleryImageFit(): "cover" | "contain" {
+  const value = getBrandSettings().gallery_image_fit;
+  return value === "contain" ? "contain" : "cover";
 }

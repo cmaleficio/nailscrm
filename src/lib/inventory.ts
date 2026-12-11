@@ -241,3 +241,69 @@ export function recordUsage(
       .run();
   }
 }
+
+export function recordServicePurchaseUsage(
+  purchaseId: string,
+  usage: { inventoryItemId: string; quantity: number }[],
+  createdBy: string
+): void {
+  const now = Math.floor(Date.now() / 1000);
+  for (const u of usage) {
+    const item = db.select().from(schema.inventoryItems).where(eq(schema.inventoryItems.id, u.inventoryItemId)).get();
+    if (!item) throw new Error("Item de inventario no encontrado");
+    const qty = Number(u.quantity);
+    if (!Number.isFinite(qty) || qty < 0) throw new Error("Cantidad inválida");
+
+    db.insert(schema.servicePurchaseUsage)
+      .values({ id: crypto.randomUUID(), purchaseId, inventoryItemId: u.inventoryItemId, quantity: qty })
+      .onConflictDoUpdate({
+        target: [schema.servicePurchaseUsage.purchaseId, schema.servicePurchaseUsage.inventoryItemId],
+        set: { quantity: qty },
+      })
+      .run();
+
+    const newUses = (item.usesConsumed ?? 0) + 1;
+    const newTotalUses = (item.totalUses ?? 0) + 1;
+    const hasMaxUses = item.maxUses != null;
+    const adjustedMaxUses = hasMaxUses && newUses > item.maxUses! ? newUses : item.maxUses;
+    const exhaustedNow = adjustedMaxUses != null && newUses >= adjustedMaxUses;
+
+    let newStock = item.stock;
+    let movementQty = 0;
+    if (!hasMaxUses) {
+      newStock = Math.max(0, Math.round((item.stock - qty) * 100) / 100);
+      movementQty = qty > 0 ? -qty : 0;
+    } else {
+      if (exhaustedNow) {
+        newStock = Math.max(0, Math.round((item.stock - 1) * 100) / 100);
+      }
+      movementQty = -1;
+    }
+
+    db.update(schema.inventoryItems)
+      .set({
+        stock: newStock,
+        usesConsumed: newUses,
+        totalUses: newTotalUses,
+        maxUses: adjustedMaxUses,
+        isExhausted: exhaustedNow ? 1 : 0,
+      })
+      .where(eq(schema.inventoryItems.id, u.inventoryItemId))
+      .run();
+
+    db.insert(schema.inventoryMovements)
+      .values({
+        id: crypto.randomUUID(),
+        inventoryItemId: u.inventoryItemId,
+        kind: "out",
+        quantity: movementQty,
+        unitCostUsd: null,
+        refType: "usage",
+        refId: purchaseId,
+        notes: "Uso en servicio realizado",
+        createdBy,
+        createdAt: now,
+      })
+      .run();
+  }
+}

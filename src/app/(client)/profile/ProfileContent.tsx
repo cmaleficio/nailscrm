@@ -576,18 +576,6 @@ export function ProfileContent({ user, appointments, upcomingAppointments, balan
                   {r.status === "rejected" && r.reviewNotes && (
                     <p className="text-xs text-red-600">Motivo: {r.reviewNotes}</p>
                   )}
-                  {/* Si el salón acreditó otra cifra, la clienta tiene que verlo aquí y
-                      no solo en el estado de cuenta: es su dinero y ya lo reportó. */}
-                  {r.status === "approved" &&
-                    r.paymentAmountUsd !== null &&
-                    Math.abs(r.paymentAmountUsd - r.amountUsd) > 0.004 && (
-                      <p className="mt-1 rounded-lg bg-amber-50 px-2 py-1 text-xs text-amber-700">
-                        Se acreditó ${r.paymentAmountUsd.toFixed(2)}
-                        {r.paymentAmountVes !== null && ` (${r.paymentAmountVes.toFixed(2)} Bs)`}
-                        {r.paymentRate !== null && ` a tasa ${r.paymentRate.toFixed(2)}`}, distinto a lo
-                        que reportaste. Si no corresponde, escríbenos.
-                      </p>
-                    )}
                   {r.coveredPurchaseIds && r.coveredPurchaseIds.length > 0 ? (
                     <p className="mt-0.5 text-xs text-gray-500">
                       Cubre: {r.coveredPurchaseIds.join(", ")}

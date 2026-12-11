@@ -42,6 +42,18 @@ export function NewAppointmentDialog({ onClose, onCreated }: Props) {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
 
+  // Promociones
+  const [promoCode, setPromoCode] = useState("");
+  const [promoQuote, setPromoQuote] = useState<{
+    subtotalCents: number;
+    totalCents: number;
+    discountCents: number;
+    appliedPromotions: Array<{ promotionId: string; source: string; label: string; savingsUsd: number }>;
+    availableRewards: Array<{ promotionId: string; promotionName: string; kind: string; nextRewardLabel: string }>;
+    error?: string;
+  } | null>(null);
+  const [promoLoading, setPromoLoading] = useState(false);
+
   useEffect(() => {
     fetch("/api/services")
       .then((r) => r.json())
@@ -142,6 +154,38 @@ export function NewAppointmentDialog({ onClose, onCreated }: Props) {
     }
   }
 
+  async function fetchPromoQuote() {
+    if (!anchorServiceId || !selectedSlot) return;
+
+    const allServiceIds = [
+      anchorServiceId,
+      ...complementaryIds.filter((id) => id !== anchorServiceId),
+    ];
+
+    setPromoLoading(true);
+    try {
+      const res = await fetch("/api/promotions/check", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          serviceIds: allServiceIds,
+          startTime: dateTimeToTs(date, selectedSlot),
+          promoCode: promoCode || undefined,
+        }),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        setPromoQuote(data);
+      } else {
+        setPromoQuote(null);
+      }
+    } catch {
+      setPromoQuote(null);
+    } finally {
+      setPromoLoading(false);
+    }
+  }
+
   async function submit() {
     if (!clientId || !anchorServiceId || !selectedSlot) return;
     setSaving(true);
@@ -156,6 +200,7 @@ export function NewAppointmentDialog({ onClose, onCreated }: Props) {
           serviceId: anchorServiceId,
           addServiceIds: complementaryIds.filter((id) => id !== anchorServiceId),
           startTime,
+          promoCode: promoCode || undefined,
         }),
       });
       if (!res.ok) {
@@ -353,6 +398,70 @@ export function NewAppointmentDialog({ onClose, onCreated }: Props) {
             )}
           </div>
         )}
+
+        {/* Promo code & discount breakdown */}
+        <div className="mt-4 rounded-xl border border-gray-200 bg-white p-4">
+          <h3 className="mb-3 text-sm font-semibold text-gray-700">Código promocional</h3>
+          <div className="flex gap-2">
+            <input
+              type="text"
+              value={promoCode}
+              onChange={(e) => {
+                setPromoCode(e.target.value.toUpperCase());
+                setPromoQuote(null);
+              }}
+              placeholder="Ingresa tu código (ej: BIENVENIDA10)"
+              className="flex-1 rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-pink-main"
+            />
+            <button
+              type="button"
+              onClick={fetchPromoQuote}
+              disabled={promoLoading || !promoCode.trim()}
+              className="shrink-0 rounded-lg bg-pink-main px-4 py-2 text-sm font-medium text-gray-900 hover:bg-pink-light disabled:opacity-50 transition-colors"
+            >
+              {promoLoading ? "Aplicando..." : "Aplicar"}
+            </button>
+          </div>
+          {promoQuote?.error && (
+            <p className="mt-2 text-sm text-red-600">{promoQuote.error}</p>
+          )}
+          {promoQuote && promoQuote.discountCents > 0 && (
+            <div className="mt-3 space-y-2 border-t border-gray-200 pt-3">
+              <div className="flex justify-between text-sm">
+                <span className="text-gray-500">Subtotal</span>
+                <span className="font-medium text-gray-900">${(promoQuote.subtotalCents / 100).toFixed(2)}</span>
+              </div>
+              {promoQuote.appliedPromotions.map((ap) => (
+                <div key={ap.promotionId} className="flex justify-between text-sm text-green-600">
+                  <span>− {ap.label} ({ap.source})</span>
+                  <span className="font-medium">${ap.savingsUsd.toFixed(2)}</span>
+                </div>
+              ))}
+              <div className="flex justify-between border-t border-gray-200 pt-2 text-sm font-semibold">
+                <span className="text-gray-900">Total con descuento</span>
+                <span className="text-pink-600">${(promoQuote.totalCents / 100).toFixed(2)}</span>
+              </div>
+            </div>
+          )}
+          {promoQuote && promoQuote.discountCents === 0 && promoCode && (
+            <p className="mt-2 text-sm text-amber-600">El código no aplica a esta combinación o no es válido.</p>
+          )}
+          {promoQuote?.availableRewards?.length && (
+            <div className="mt-4 pt-4 border-t border-gray-200">
+              <h4 className="mb-2 text-sm font-medium text-gray-700">Recompensas de fidelidad disponibles</h4>
+              <div className="space-y-1">
+                {promoQuote.availableRewards.map((r) => (
+                  <div key={r.promotionId} className="rounded-lg bg-green-50 px-3 py-2 text-sm text-green-700">
+                    {r.promotionName}: {r.nextRewardLabel}
+                  </div>
+                ))}
+              </div>
+              <p className="mt-2 text-xs text-gray-500">
+                Las recompensas se aplican automáticamente al completar la cita.
+              </p>
+            </div>
+          )}
+        </div>
 
         {error && (
           <p className="mt-4 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-600">{error}</p>

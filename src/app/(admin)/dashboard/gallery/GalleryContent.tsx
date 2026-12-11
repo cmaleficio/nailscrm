@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback, useMemo } from "react";
 import Image from "next/image";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { PhotoLightbox, usePhotoLightbox } from "@/components/PhotoLightbox";
+import { useGalleryImageFit } from "@/lib/brand-client";
 import type { ProductionDay } from "@/lib/production-photos";
 
 type GalleryPhoto = {
@@ -37,6 +38,7 @@ type Tab = "wall" | "production";
 const inputCls = "w-full rounded-xl border border-gray-200 px-3 py-2 text-sm";
 
 export function GalleryContent() {
+  const imageFit = useGalleryImageFit();
   const [tab, setTab] = useState<Tab>("wall");
   const [services, setServices] = useState<ServiceOption[]>([]);
 
@@ -82,7 +84,7 @@ export function GalleryContent() {
       {tab === "wall" ? (
         <WallTab services={services} />
       ) : (
-        <ProductionTab services={services} />
+        <ProductionTab services={services} imageFit={imageFit} />
       )}
     </div>
   );
@@ -249,14 +251,15 @@ function WallTab({ services }: { services: ServiceOption[] }) {
             <button
               type="button"
               onClick={() => lightbox.open(lightboxPhotos, index)}
-              className="relative block aspect-square w-full cursor-zoom-in"
+              className="relative block w-full overflow-hidden rounded-xl bg-gray-soft cursor-zoom-in"
+              style={{ paddingTop: '133.333%' }}
             >
               <Image
                 fill
                 sizes="(max-width: 640px) 50vw, 33vw"
                 src={photo.url}
                 alt={photo.caption ?? photo.serviceName ?? "Inspiración de uñas"}
-                className="object-cover"
+                className="absolute inset-0 object-cover"
               />
             </button>
             <div className="flex items-center justify-between gap-2 p-2">
@@ -310,7 +313,7 @@ type Filters = typeof EMPTY_FILTERS;
  * publicar fotos desde aquí duplicaría la lógica de GalleryPublishControl, que
  * además es la única que controla `shared_to_gallery` a nivel de cita.
  */
-function ProductionTab({ services }: { services: ServiceOption[] }) {
+function ProductionTab({ services, imageFit }: { services: ServiceOption[]; imageFit: "cover" | "contain" }) {
   const [days, setDays] = useState<ProductionDay<ProductionPhoto>[]>([]);
   const [filters, setFilters] = useState<Filters>(EMPTY_FILTERS);
   const [draft, setDraft] = useState<Filters>(EMPTY_FILTERS);
@@ -475,13 +478,13 @@ function ProductionTab({ services }: { services: ServiceOption[] }) {
                 }
                 className="mb-3 block w-full break-inside-avoid cursor-zoom-in overflow-hidden rounded-xl border border-gray-200 bg-white"
               >
-                <span className="relative block aspect-square w-full">
+                <span className="relative block w-full overflow-hidden rounded-xl bg-gray-soft" style={{ paddingTop: '133.333%' }}>
                   <Image
                     fill
                     sizes="(max-width: 640px) 50vw, 33vw"
                     src={photo.url}
                     alt={photo.caption}
-                    className="object-cover"
+                    className={"absolute inset-0 object-cover"}
                   />
                 </span>
                 <span className="block truncate p-2 text-left text-xs text-gray-500">

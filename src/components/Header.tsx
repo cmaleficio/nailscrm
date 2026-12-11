@@ -4,7 +4,6 @@ import Link from "next/link";
 import Image from "next/image";
 import { GoogleSignInButton } from "./GoogleSignInButton";
 import { SignOutButton } from "./SignOutButton";
-import { useEffect, useState } from "react";
 
 type NavItem = {
   id: string;
@@ -21,50 +20,39 @@ type HeaderProps = {
     email?: string | null;
     role?: string | null;
   } | null;
+  salonName?: string;
+  salonLogo?: string;
+  navItems?: NavItem[];
 };
 
 const DEFAULT_SALON_NAME = "Nails Salon";
 
-export function Header({ user }: HeaderProps) {
-  const [salonName, setSalonName] = useState<string>(DEFAULT_SALON_NAME);
-  const [salonLogo, setSalonLogo] = useState<string>("");
-  const [navItems, setNavItems] = useState<NavItem[]>([]);
-
-  useEffect(() => {
-    fetch("/api/brand")
-      .then((r) => r.json())
-      .then((data: { name?: string; logo_url?: string }) => {
-        if (data.name) setSalonName(data.name);
-        if (data.logo_url) setSalonLogo(data.logo_url);
-      })
-      .catch(() => {});
-
-    fetch("/api/nav-items")
-      .then((r) => r.json())
-      .then((data: NavItem[]) => setNavItems(data))
-      .catch(() => {});
-  }, []);
+export function Header({ user, salonName, salonLogo, navItems }: HeaderProps) {
+  const displayName = salonName || DEFAULT_SALON_NAME;
+  const displayLogo = salonLogo || "";
+  const displayNav = navItems || [];
 
   return (
     <header className="sticky top-0 z-50 border-b border-gray-100 bg-white/80 backdrop-blur-sm">
       <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
         <div className="flex items-center gap-8">
           <Link href="/" className="flex items-center gap-2 text-lg font-semibold text-gray-900">
-            {salonLogo ? (
+            {displayLogo ? (
               <div className="relative h-8 w-8 overflow-hidden rounded-lg">
                 <Image
-                  src={salonLogo}
-                  alt={salonName}
+                  src={displayLogo}
+                  alt={displayName}
                   fill
+                  sizes="32px"
                   className="object-contain"
                 />
               </div>
             ) : null}
-            {salonName}
+            {displayName}
           </Link>
-          {navItems.length > 0 && (
+          {displayNav.length > 0 && (
             <nav className="hidden md:flex items-center gap-1">
-              {navItems.map((item) => (
+              {displayNav.map((item) => (
                 <a
                   key={item.id}
                   href={item.href}

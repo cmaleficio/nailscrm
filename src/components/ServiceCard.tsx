@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { PhotoLightbox, usePhotoLightbox } from "@/components/PhotoLightbox";
+import { useGalleryImageFit } from "@/lib/brand-client";
 
 type ServiceCardProps = {
   id: string;
@@ -24,6 +25,7 @@ export function ServiceCard({
 }: ServiceCardProps) {
   const [index, setIndex] = useState(0);
   const lightbox = usePhotoLightbox();
+  const imageFit = useGalleryImageFit();
   const current = Math.min(index, photos.length - 1);
   const photo = photos.length > 0 ? photos[current] : null;
   const prev = () => setIndex((i) => (i - 1 + photos.length) % photos.length);
@@ -43,14 +45,15 @@ export function ServiceCard({
                 )
               }
               aria-label={`Ampliar foto de ${name}`}
-              className="relative h-36 w-full cursor-zoom-in"
+              className="relative w-full overflow-hidden rounded-xl bg-gray-soft cursor-zoom-in"
+              style={{ paddingTop: '133.333%' }}
             >
               <Image
                 fill
                 sizes="(max-width: 640px) 100vw, 33vw"
                 src={photo.url}
                 alt={name}
-                className="object-cover"
+                className={`absolute inset-0 ${imageFit === "contain" ? "object-contain" : "object-cover"}`}
               />
             </button>
             {photos.length > 1 && (
@@ -77,10 +80,15 @@ export function ServiceCard({
             )}
           </>
         ) : (
-          <div className="flex h-36 items-center justify-center text-gray-300">
-            <svg className="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-            </svg>
+          <div
+            className="relative w-full overflow-hidden rounded-xl bg-gray-soft"
+            style={{ paddingTop: '133.333%' }}
+          >
+            <div className="absolute inset-0 flex items-center justify-center text-gray-300">
+              <svg className="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+            </div>
           </div>
         )}
       </div>

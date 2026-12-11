@@ -55,6 +55,7 @@ export function createMergeTestDb(): TestDb {
       shared_to_gallery INTEGER DEFAULT 0,
       review_rating INTEGER,
       review_text TEXT,
+      review_status TEXT,
       google_event_id_client TEXT,
       google_event_id_admin TEXT,
       created_at INTEGER

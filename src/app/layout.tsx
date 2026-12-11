@@ -7,6 +7,11 @@ import { getSiteUrl } from "@/lib/site-url";
 import TrackingTags from "@/components/TrackingTags";
 import { getTrackingSettings } from "@/lib/tracking-settings";
 import { shouldRenderTracking, TRACKING_SCOPE_HEADER } from "@/lib/tracking-scope";
+import { runStartup } from "@/lib/startup";
+
+// Inicializa el scheduler interno de tasas BCV y la validación de arranque.
+// Se ejecuta una sola vez por proceso (guardia dentro de `runStartup`).
+runStartup();
 
 const geistSans = Geist({
   variable: "--font-geist-sans",

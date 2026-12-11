@@ -90,7 +90,7 @@ export async function POST(
   }
 
   db.update(schema.appointments)
-    .set({ reviewRating: rating as number, reviewText: text })
+    .set({ reviewRating: rating as number, reviewText: text, reviewStatus: "pending" })
     .where(eq(schema.appointments.id, id))
     .run();
 
@@ -98,7 +98,7 @@ export async function POST(
     entity: "appointments",
     action: "update",
     entityId: id,
-    label: `Reseña publicada con ${rating} estrellas`,
+    label: `Reseña enviada para moderación (${rating} estrellas)`,
     metadata: { rating, text },
     actorId: null,
     actorName: null,

@@ -1,5 +1,5 @@
 import { db, schema } from "@/db/index";
-import { asc, eq, gt } from "drizzle-orm";
+import { desc, eq, lte } from "drizzle-orm";
 import { writeFile, readFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
@@ -12,18 +12,29 @@ export function normalizeBcvNumber(s: string): number | null {
 }
 
 export function extractBcvUsdRate(html: string): number | null {
+  // \s* tolera el espacio tras "strong-tb>" que el template del BCV a veces
+  // mete (verificado en vivo: el bloque del euro lo trae, el del dolar no).
   const m = html.match(
-    /id="dolar"[\s\S]*?<strong class="strong-tb">([\d.,]+)<\/strong>/i
+    /id="dolar"[\s\S]*?<strong class="strong-tb">\s*([\d.,]+)<\/strong>/i
   );
   if (!m) return null;
   return normalizeBcvNumber(m[1]);
 }
 
 export function extractBcvValueDate(html: string): string | null {
-  const m = html.match(
-    /date-display-single[^>]*content="(\d{4}-\d{2}-\d{2})[^"]*"/i
-  );
-  return m ? m[1] : null;
+  // El orden de los atributos del span "Fecha Valor" cambió entre versiones
+  // del Drupal del BCV: content puede ir ANTES de class="date-display-single"
+  // (HTML real 2026-11: <span property="dc:date" ... content="..." class="date-display-single">),
+  // lo que dejaba el regex antiguo sin match y valueDate en null para siempre.
+  // Se captura la etiqueta completa que contenga date-display-single y de ahí
+  // se extrae content, sin importar el orden.
+  const tagRe = /<[^>]*date-display-single[^>]*>/gi;
+  let m: RegExpExecArray | null;
+  while ((m = tagRe.exec(html)) !== null) {
+    const d = m[0].match(/content="(\d{4}-\d{2}-\d{2})[^"]*"/i);
+    if (d) return d[1];
+  }
+  return null;
 }
 
 function httpsGetText(url: string, timeoutMs = 10000): Promise<string | null> {
@@ -90,14 +101,24 @@ function addDays(dateStr: string, days: number): string {
 // Regla de días sin tasa BCV (fin de semana / días bancarios): la tasa aplicable
 // para un día sin publicación es la del SIGUIENTE día válido (lunes, o el siguiente
 // día hábil tras el viernes con tasa válida; si el lunes es bancario, la del martes…).
+//
+// SEMÁNTICA CLAVE (verificada en vivo contra bcv.org.ve, 2026-11-09): la homepage
+// muestra UNA sola cifra con su propia "Fecha Valor" — y el BCV publica la tasa
+// del día hábil siguiente desde la tarde anterior (a las 23:01 del lunes ya trae
+// "Fecha Valor" del martes). Por eso la fila se guarda bajo la FECHA DE VALOR de
+// la página, nunca bajo todayStr(): estampar la cifra del día bajo "hoy" era el
+// bug que repetía la misma tasa en varios días seguidos (la cifra de la página
+// era la del día siguiente, y el regex de la fecha de valor ni siquiera
+// matcheaba, así que valueDate siempre llegaba null y nadie lo notaba).
 export async function refreshTodayRate(): Promise<{
   date: string;
   rate: number | null;
   valueDate: string | null;
   source: "bcv" | null;
   filled: number;
+  stale?: boolean;
 }> {
-  const date = todayStr();
+  const today = todayStr();
   let rate: number | null = null;
   let valueDate: string | null = null;
 
@@ -105,24 +126,37 @@ export async function refreshTodayRate(): Promise<{
   if (res !== null) {
     rate = res.rate;
     valueDate = res.valueDate;
+    // GUARDIA: sin fecha de valor legible no hay forma de saber a qué día rige
+    // la cifra mostrada. Falla cerrado: no se escribe nada (el endpoint responde
+    // stale y la UI lo informa) en vez de estampar una tasa de fecha incierta.
+    if (valueDate === null) {
+      console.error("bcv: página sin fecha de valor legible; no se escribe ninguna fila");
+      return { date: today, rate: null, valueDate: null, source: null, filled: 0, stale: true };
+    }
   } else {
+    // La homepage falló: la serie histórica es la fuente alternativa (la página
+    // 0 trae los días más recientes). Se toma la última tasa con fecha <= hoy y
+    // se guarda bajo SU fecha (genuina), no bajo hoy.
     const recent = await fetchBcvHistory(0);
-    const todayRow = recent.find((r) => r.date === date);
-    const nextValid = recent
-      .filter((r) => r.date > date)
-      .sort((a, b) => a.date.localeCompare(b.date))[0];
-    rate = todayRow?.rate ?? nextValid?.rate ?? null;
+    const latest = recent
+      .filter((r) => r.date <= today)
+      .sort((a, b) => b.date.localeCompare(a.date))[0];
+    if (latest) {
+      rate = latest.rate;
+      valueDate = latest.date;
+    }
   }
 
-  if (rate === null) {
-    return { date, rate: null, valueDate: null, source: null, filled: 0 };
+  if (rate === null || valueDate === null) {
+    return { date: today, rate: null, valueDate: null, source: null, filled: 0 };
   }
 
   const now = Math.floor(Date.now() / 1000);
+  const anchor = valueDate;
   db.insert(schema.exchangeRates)
     .values({
       id: crypto.randomUUID(),
-      date,
+      date: anchor,
       rate,
       source: "bcv",
       createdAt: now,
@@ -133,34 +167,39 @@ export async function refreshTodayRate(): Promise<{
     })
     .run();
 
-  // Regla de días sin tasa propia (fin de semana / días bancarios): la tasa aplicable
-  // para un día sin publicación es la del SIGUIENTE día válido (lunes, o el siguiente
-  // día hábil tras el viernes con tasa válida; si el lunes es bancario, la del martes…).
-  // Como "hoy" acaba de quedar con tasa, arrastramos su tasa hacia atrás sobre la
-  // franja contigua de días faltantes (fin de semana/hueco inmediatamente anterior),
-  // deteniéndonos en la primera fecha ya registrada.
+  // Huecos hacia atrás desde la fila recién guardada: días sin publicación
+  // propia (fin de semana / día bancario) toman la tasa del SIGUIENTE día
+  // válido. Primero se intenta la tasa GENUINA de la serie histórica (página
+  // 0 trae los días recientes); si el día no está (sábado/domingo), se arrastra
+  // la tasa del día válido previo. El barrido se detiene en la primera fecha
+  // ya registrada.
+  const history = await fetchBcvHistory(0);
+  const byDate = new Map(history.map((r) => [r.date, r.rate]));
   let filled = 0;
+  let carryRate = rate;
   for (let back = 1; back <= 12; back++) {
-    const gap = addDays(date, -back);
+    const gap = addDays(anchor, -back);
     const existing = db
       .select()
       .from(schema.exchangeRates)
       .where(eq(schema.exchangeRates.date, gap))
       .get();
     if (existing) break;
+    const gapRate = byDate.get(gap) ?? carryRate;
     db.insert(schema.exchangeRates)
       .values({
         id: crypto.randomUUID(),
         date: gap,
-        rate,
+        rate: gapRate,
         source: "bcv",
         createdAt: now,
       })
       .run();
+    carryRate = gapRate;
     filled++;
   }
 
-  return { date, rate, valueDate, source: "bcv", filled };
+  return { date: anchor, rate, valueDate, source: "bcv", filled };
 }
 
 const BCV_HISTORY_URL = "https://www.bcv.org.ve/estadisticas/indice-de-inversion";
@@ -282,10 +321,18 @@ export async function getTodayRate(): Promise<{
     .where(eq(schema.exchangeRates.date, date))
     .get();
   if (cached) return { date, rate: cached.rate, source: cached.source };
-  const refreshed = await refreshTodayRate();
-  return {
-    date: refreshed.date,
-    rate: refreshed.rate,
-    source: refreshed.source,
-  };
+  await refreshTodayRate();
+  // La tasa aplicable a HOY es la fila más reciente con fecha <= hoy: si el
+  // fetch guardó la fila del día siguiente (publicación vespertina del BCV) o
+  // el fetch falló, se devuelve la última publicada SIN inventar la de hoy. La
+  // `date` de la respuesta es la fecha real de la fila para que la UI la
+  // etiquete correctamente.
+  const applicable = db
+    .select()
+    .from(schema.exchangeRates)
+    .where(lte(schema.exchangeRates.date, date))
+    .orderBy(desc(schema.exchangeRates.date))
+    .get();
+  if (applicable) return { date: applicable.date, rate: applicable.rate, source: applicable.source };
+  return { date, rate: null, source: null };
 }

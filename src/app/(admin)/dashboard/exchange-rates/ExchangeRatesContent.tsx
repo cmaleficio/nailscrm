@@ -13,10 +13,24 @@ type RateRow = {
 const inputCls =
   "rounded-xl border border-gray-200 px-3 py-2 text-sm focus:border-pink-main focus:outline-none";
 
+// Hoy en la zona horaria del salón, para comparar contra la `date` real de la
+// tasa vigente (igual que todayStr() de src/lib/time.ts, pero del lado cliente).
+function clientToday(): string {
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: "America/Caracas",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(new Date());
+}
+
 export function ExchangeRatesContent() {
   const [rows, setRows] = useState<RateRow[]>([]);
   const [todayRate, setTodayRate] = useState<number | null>(null);
   const [todaySource, setTodaySource] = useState<string | null>(null);
+  const [todayDate, setTodayDate] = useState<string | null>(null);
+  const [refreshing, setRefreshing] = useState(false);
+  const [refreshMsg, setRefreshMsg] = useState("");
   const [newDate, setNewDate] = useState("");
   const [newRate, setNewRate] = useState("");
   const [saving, setSaving] = useState(false);
@@ -26,7 +40,7 @@ export function ExchangeRatesContent() {
   const [backfilling, setBackfilling] = useState(false);
   const [backfillMsg, setBackfillMsg] = useState("");
 
-  useEffect(() => {
+  function loadAll() {
     fetch("/api/exchange-rate")
       .then((r) => r.json())
       .then((data) => {
@@ -40,8 +54,42 @@ export function ExchangeRatesContent() {
       .then((data) => {
         setTodayRate(data.rate ?? null);
         setTodaySource(data.source ?? null);
+        setTodayDate(data.date ?? null);
       })
       .catch(() => {});
+  }
+
+  // Refresca la tasa de hoy contra la página del BCV. Si el BCV aún no publicó,
+  // el endpoint responde 200 con un mensaje (stale) y no escribe ninguna fila.
+  async function refreshToday() {
+    setRefreshing(true);
+    setRefreshMsg("");
+    try {
+      const res = await fetch("/api/exchange-rate/refresh");
+      const d = await res.json().catch(() => ({}));
+      if (d.message) {
+        setRefreshMsg(d.message);
+      } else if (typeof d.rate === "number") {
+        // La fila se guarda bajo la Fecha Valor de la página: puede ser hoy o
+        // el día hábil siguiente (el BCV publica la tasa de mañana por la tarde).
+        setRefreshMsg(
+          d.date === clientToday()
+            ? `Tasa de hoy actualizada: ${d.rate.toFixed(2)} Bs/US$`
+            : `Tasa registrada para ${d.date}: ${d.rate.toFixed(2)} Bs/US$`
+        );
+      } else {
+        setRefreshMsg("No se pudo obtener la tasa del BCV");
+      }
+      loadAll();
+    } catch {
+      setRefreshMsg("Error al actualizar la tasa");
+    } finally {
+      setRefreshing(false);
+    }
+  }
+
+  useEffect(() => {
+    loadAll();
   }, []);
 
   async function saveRate() {
@@ -124,9 +172,16 @@ export function ExchangeRatesContent() {
         <p className="text-sm text-gray-500">Tasa del día y gestión de fechas anteriores</p>
         <div className="mt-3 flex flex-wrap items-center gap-3">
           <button
+            onClick={refreshToday}
+            disabled={refreshing}
+            className="rounded-xl bg-pink-main px-4 py-2 text-sm font-medium text-white hover:bg-pink-600 disabled:opacity-50 transition-colors"
+          >
+            {refreshing ? "Actualizando..." : "Actualizar tasa de hoy"}
+          </button>
+          <button
             onClick={runBackfill}
             disabled={backfilling}
-            className="rounded-xl bg-pink-main px-4 py-2 text-sm font-medium text-white hover:bg-pink-600 disabled:opacity-50 transition-colors"
+            className="rounded-xl border border-pink-main px-4 py-2 text-sm font-medium text-pink-main hover:bg-pink-50 disabled:opacity-50 transition-colors"
           >
             {backfilling ? "Rellenando..." : "Rellenar tasas faltantes"}
           </button>
@@ -134,15 +189,28 @@ export function ExchangeRatesContent() {
             <span className="text-sm text-green-700">{backfillMsg}</span>
           )}
         </div>
+        {refreshMsg && (
+          <p className="mt-2 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-800">{refreshMsg}</p>
+        )}
       </div>
 
       {todayRate && (
         <div className="mb-6 rounded-xl bg-pink-50 border border-pink-100 p-4">
           <p className="text-sm text-gray-700">
-            <span className="font-semibold">Tasa de hoy:</span>{" "}
+            <span className="font-semibold">
+              {todayDate && todayDate !== clientToday()
+                ? `Tasa vigente (publicada ${todayDate}):`
+                : "Tasa de hoy:"}
+            </span>{" "}
             <span className="text-pink-main font-bold">{todayRate.toFixed(2)} Bs/US$</span>{" "}
             <span className="text-gray-400">({todaySource})</span>
           </p>
+          {todayDate && todayDate !== clientToday() && (
+            <p className="mt-1 text-xs text-gray-500">
+              El BCV aún no publica la tasa de hoy; esta es la última publicada.
+              Usa &laquo;Actualizar tasa de hoy&raquo; más tarde.
+            </p>
+          )}
         </div>
       )}
 

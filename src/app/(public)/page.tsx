@@ -1,8 +1,10 @@
+import Link from "next/link";
 import { db, schema } from "@/db/index";
-import { asc, eq } from "drizzle-orm";
+import { and, asc, desc, eq, isNotNull } from "drizzle-orm";
 import { ServiceCard } from "@/components/ServiceCard";
 import { GalleryGrid } from "@/components/GalleryGrid";
 import { getSalonName, getSalonLogo } from "@/lib/brand";
+import { publicFirstName } from "@/lib/public-name";
 
 export const dynamic = "force-dynamic";
 
@@ -24,6 +26,28 @@ export default async function HomePage() {
 
   const salonName = getSalonName();
   const salonLogo = getSalonLogo();
+
+  const reviews = db
+    .select({
+      id: schema.appointments.id,
+      serviceName: schema.services.name,
+      clientName: schema.users.name,
+      rating: schema.appointments.reviewRating,
+      text: schema.appointments.reviewText,
+      startTime: schema.appointments.startTime,
+    })
+    .from(schema.appointments)
+    .innerJoin(schema.services, eq(schema.appointments.serviceId, schema.services.id))
+    .innerJoin(schema.users, eq(schema.appointments.clientId, schema.users.id))
+    .where(
+      and(
+        eq(schema.appointments.reviewStatus, "approved"),
+        isNotNull(schema.appointments.reviewRating)
+      )
+    )
+    .orderBy(desc(schema.appointments.startTime), desc(schema.appointments.id))
+    .limit(6)
+    .all();
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-8">
@@ -104,6 +128,56 @@ export default async function HomePage() {
         </h2>
         <GalleryGrid />
       </section>
+
+      {reviews.length > 0 && (
+        <section className="mb-16">
+          <div className="mb-6 flex items-center justify-between gap-3">
+            <h2 className="text-2xl font-semibold text-gray-900">
+              Reseñas de clientas
+            </h2>
+            <Link
+              href="/reviews"
+              className="rounded-xl border border-gray-200 bg-white px-4 py-2 text-sm text-gray-600 transition-colors hover:bg-gray-50"
+            >
+              Ver todas
+            </Link>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {reviews.map((r) => (
+              <div
+                key={r.id}
+                className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span
+                    className="text-amber-500"
+                    aria-label={`${r.rating ?? 0} de 5`}
+                  >
+                    {"★".repeat(r.rating ?? 0)}
+                    <span className="text-gray-300">
+                      {"★".repeat(5 - (r.rating ?? 0))}
+                    </span>
+                  </span>
+                  {r.startTime != null && (
+                    <span className="text-xs text-gray-400">
+                      {new Intl.DateTimeFormat("es-ES", {
+                        dateStyle: "long",
+                        timeZone: "America/Caracas",
+                      }).format(new Date(r.startTime * 1000))}
+                    </span>
+                  )}
+                </div>
+                <p className="mt-2 text-sm font-medium text-gray-900">
+                  {publicFirstName(r.clientName) ?? "Clienta"} · {r.serviceName}
+                </p>
+                {r.text && (
+                  <p className="mt-2 text-sm text-gray-600">{r.text}</p>
+                )}
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
 
       <section className="mb-16">
         <h2 className="mb-3 text-2xl font-semibold text-gray-900">

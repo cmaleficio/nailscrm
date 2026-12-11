@@ -5,6 +5,7 @@ import { eq } from "drizzle-orm";
 import { hasPermission } from "@/lib/authz";
 import { recomputeFinancialStatus, applyPaidToClient } from "@/lib/financial-status";
 import { logActivity } from "@/lib/audit";
+import { recordServicePurchaseUsage } from "@/lib/inventory";
 
 export async function GET(req: NextRequest) {
   const session = await auth();
@@ -57,7 +58,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "No autorizado" }, { status: 401 });
   }
   const body = await req.json();
-    const { userId, serviceId, completionDate, price, notes } = body;
+  const { userId, serviceId, completionDate, price, notes, finalPhotos, usage, shareToGallery } = body;
   if (!userId || typeof userId !== "string" || !userId.trim()) {
     return NextResponse.json({ error: "userId es requerido" }, { status: 400 });
   }
@@ -87,14 +88,47 @@ export async function POST(req: NextRequest) {
     userId,
     appointmentId: null,
     serviceId,
-      serviceName: service.name,
-      serviceDescription: (typeof notes === "string" && notes.trim() ? notes.trim() : service.description ?? null),
+    serviceName: service.name,
+    serviceDescription: (typeof notes === "string" && notes.trim() ? notes.trim() : service.description ?? null),
     servicePrice: finalPrice,
     serviceDurationMins: service.durationMins,
     financialStatus: "pending",
     completionDate,
     createdAt: now,
   }).run();
+
+  // Fotos finales
+  const photos: string[] = Array.isArray(finalPhotos)
+    ? finalPhotos.filter((u: unknown): u is string => typeof u === "string" && u.length > 0)
+    : [];
+  if (photos.length > 0) {
+    photos.forEach((url, i) => {
+      db.insert(schema.servicePurchasePhotos)
+        .values({
+          id: crypto.randomUUID(),
+          purchaseId,
+          url,
+          position: i,
+          kind: "final",
+          createdAt: now,
+        })
+        .run();
+    });
+  }
+
+  // Uso de productos (esmaltes)
+  const usageItems: { inventoryItemId: string; quantity: number }[] = Array.isArray(usage)
+    ? usage
+        .filter((x: unknown) => x && typeof (x as { inventoryItemId?: unknown }).inventoryItemId === "string")
+        .map((x: unknown) => ({
+          inventoryItemId: (x as { inventoryItemId: string }).inventoryItemId,
+          quantity: Number((x as { quantity?: unknown }).quantity) || 1,
+        }))
+    : [];
+  if (usageItems.length > 0) {
+    recordServicePurchaseUsage(purchaseId, usageItems, session?.user?.id ?? "");
+  }
+
   recomputeFinancialStatus(userId);
   applyPaidToClient(userId);
   db.update(schema.users)
@@ -106,7 +140,7 @@ export async function POST(req: NextRequest) {
     action: "create",
     entityId: purchaseId,
     label: `Servicio realizado: ${client.name} – ${service.name}`,
-    metadata: { price: finalPrice, completionDate },
+    metadata: { price: finalPrice, completionDate, photosCount: photos.length, usageCount: usageItems.length, shareToGallery: !!shareToGallery },
     actorId: session?.user?.id,
     actorName: session?.user?.name ?? null,
   });

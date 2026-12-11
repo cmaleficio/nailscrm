@@ -6,6 +6,7 @@ import Image from "next/image";
 export function BrandContent() {
   const [name, setName] = useState("");
   const [logoUrl, setLogoUrl] = useState("");
+  const [galleryFit, setGalleryFit] = useState("cover");
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
   const [error, setError] = useState("");
@@ -18,6 +19,7 @@ export function BrandContent() {
       .then((data) => {
         if (data.name) setName(data.name);
         if (data.logo_url) setLogoUrl(data.logo_url);
+        if (data.gallery_image_fit) setGalleryFit(data.gallery_image_fit);
       })
       .catch(() => {});
   }, []);
@@ -53,7 +55,7 @@ export function BrandContent() {
       const res = await fetch("/api/brand", {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, logo_url: logoUrl }),
+        body: JSON.stringify({ name, logo_url: logoUrl, gallery_image_fit: galleryFit }),
       });
       if (!res.ok) {
         const data = await res.json().catch(() => ({}));
@@ -90,6 +92,7 @@ export function BrandContent() {
                     src={logoUrl}
                     alt="Logo"
                     fill
+                    sizes="80px"
                     className="object-contain"
                   />
                 </div>
@@ -143,6 +146,28 @@ export function BrandContent() {
             />
           </div>
 
+          {/* Modo de imagen del muro */}
+          <div>
+            <label
+              htmlFor="gallery-fit"
+              className="mb-2 block text-sm font-medium text-gray-700"
+            >
+              Modo de imagen en el muro
+            </label>
+            <select
+              id="gallery-fit"
+              value={galleryFit}
+              onChange={(e) => setGalleryFit(e.target.value)}
+              className="w-full rounded-xl border border-gray-200 px-4 py-2.5 text-sm focus:border-pink-main focus:outline-none"
+            >
+              <option value="cover">Recorte centrado (cover)</option>
+              <option value="contain">Imagen completa centrada (contain)</option>
+            </select>
+            <p className="mt-1 text-xs text-gray-400">
+              Cómo se muestran las fotos del muro de inspiración.
+            </p>
+          </div>
+
           {/* Preview */}
           <div className="rounded-xl border border-gray-100 bg-gray-50 p-4">
             <p className="mb-2 text-xs font-medium uppercase tracking-wide text-gray-400">
@@ -155,6 +180,7 @@ export function BrandContent() {
                     src={logoUrl}
                     alt="Logo"
                     fill
+                    sizes="80px"
                     className="object-contain"
                   />
                 </div>

@@ -1,12 +1,12 @@
-# Graph Report - nails  (2026-09-28)
+# Graph Report - nails  (2026-11-02)
 
 ## Corpus Check
-- 292 files · ~280,369 words
+- 429 files · ~407,652 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 2280 nodes · 4615 edges · 148 communities (124 shown, 24 thin omitted)
-- Extraction: 94% EXTRACTED · 6% INFERRED · 0% AMBIGUOUS · INFERRED: 286 edges (avg confidence: 0.84)
+- 2694 nodes · 5397 edges · 219 communities (168 shown, 51 thin omitted)
+- Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 226 edges (avg confidence: 0.83)
 - Token cost: 0 input · 0 output
 
 ## Community Hubs (Navigation)
@@ -134,6 +134,7 @@
 - Scraper de la tasa BCV
 - Scripts de seed y comandos
 - Reparacion de dependencias externas
+- Utilidades de formato
 - Navegación pública editable
 - Tabla legal_settings
 - Migración brand_settings
@@ -151,64 +152,107 @@
 - Spec de muro y CRM
 - Spec de walk-ins y horario
 - Spec de borrado duro
+- Migración 0002
+- Migración 0004
+- Migración 0011
+- Migración legal_content
 - Feature de compras
-- Ruta aislada
+- Community 150
+- Community 151
+- Community 152
+- Community 153
+- Community 154
+- Community 155
+- Community 156
+- Community 157
+- Community 158
+- Community 159
+- Community 160
+- Community 161
+- Community 162
+- Community 163
+- Community 164
+- Community 165
+- Community 167
+- Community 171
+- Community 172
+- Community 173
+- Community 174
+- Community 175
+- Community 176
+- Community 177
+- Community 178
+- Community 179
+- Community 180
+- Community 181
+- Community 182
+- Community 183
+- Community 184
+- Community 185
+- Community 186
+- Community 187
+- Community 188
+- Community 189
+- Community 190
+- Community 203
+- Community 204
+- Community 205
+- Community 206
+- Community 207
+- Community 208
+- Community 209
+- Community 210
+- Community 218
 
 ## God Nodes (most connected - your core abstractions)
-1. `hasPermission()` - 161 edges
-2. `logActivity()` - 115 edges
-3. `db` - 87 edges
-4. `drizzle/orm` - 84 edges
-5. `next/server` - 70 edges
-6. `Plan: citas admin walk-ins, horario de trabajo, cuentas por cobrar y pagos` - 44 edges
-7. `react` - 44 edges
-8. `todayStr()` - 25 edges
-9. `next/navigation` - 25 edges
-10. `PhotoLightbox()` - 24 edges
+1. `hasPermission()` - 175 edges
+2. `logActivity()` - 124 edges
+3. `db` - 103 edges
+4. `drizzle/orm` - 98 edges
+5. `next/server` - 83 edges
+6. `react` - 52 edges
+7. `Plan: citas admin walk-ins, horario de trabajo, cuentas por cobrar y pagos` - 44 edges
+8. `recomputeFinancialStatus()` - 32 edges
+9. `vitest` - 30 edges
+10. `PhotoLightbox()` - 26 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `Admin Pre-seeding of the Gallery Wall (gallery_photos)` --semantically_similar_to--> `appointment_photos 1:N Table`  [INFERRED] [semantically similar]
-  todo.md → docs/superpowers/plans/2026-08-02-admin-calendar-bugs.md
-- `Feature: admin nail passport (finished work carousel)` --semantically_similar_to--> `All final photos in the client portal`  [INFERRED] [semantically similar]
-  README.md → CHANGELOG.md
-- `Fail-closed reading of stored admin permissions` --semantically_similar_to--> `Feature: per-admin module permissions with fail-closed parsing`  [INFERRED] [semantically similar]
-  CHANGELOG.md → README.md
-- `src/lib modules (auth, authz, calendar, slots, availability, time, bcv, zoom, download-name)` --references--> `src/lib/download-name.ts (slugified download name)`  [INFERRED]
-  README.md → CHANGELOG.md
-- `src/lib modules (auth, authz, calendar, slots, availability, time, bcv, zoom, download-name)` --references--> `src/lib/bcv.ts (refreshTodayRate, backfillMissingRates)`  [INFERRED]
-  README.md → CHANGELOG.md
+- `PATCH /api/services/[id] (isGroup)` --shares_data_with--> `DELETE /api/services/[id]`  [INFERRED]
+  docs/superpowers/plans/2026-08-27-course-group-cxc-cash-pln.md → docs/superpowers/plans/2026-08-09-dashboard-cancel-delete.md
+- `bcv.ts fetchBcvRate (HTML scrape of bcv.org.ve)` --semantically_similar_to--> `Best-Effort Calendar Writes (booking never blocked by Google)`  [INFERRED] [semantically similar]
+  docs/superpowers/specs/2026-08-08-admin-appointments-receivables-design.md → docs/superpowers/specs/2026-08-02-admin-roles-calendar-bugs-design.md
+- `DELETE /api/services/[id] (In-Use Guard)` --semantically_similar_to--> `DELETE /api/appointments/[id] (Archive + Hard Delete)`  [INFERRED] [semantically similar]
+  docs/superpowers/specs/2026-08-09-dashboard-cancel-delete-design.md → docs/superpowers/specs/2026-08-09-cancel-hard-delete-design.md
+- `Bug: PurchasesContent.openEdit no llamaba setShowForm y el dialogo de edicion nunca abria` --references--> `PurchasesContent.tsx (pestañas Facturas, Proveedores, Categorias)`  [INFERRED]
+  docs/superpowers/specs/2026-08-27-usage-and-purchases-improvements-design.md → docs/superpowers/specs/2026-08-09-purchases-inventory-financials-design.md
+- `InventoryContent.tsx con categoria, subcategoria, max usos, badge Agotado y Marcar agotado` --conceptually_related_to--> `InventoryContent.tsx (Existencias, Movimientos, Uso por servicio)`  [INFERRED]
+  docs/superpowers/specs/2026-08-27-usage-and-purchases-improvements-design.md → docs/superpowers/specs/2026-08-09-purchases-inventory-financials-design.md
 
 ## Import Cycles
+- 1-file cycle: `apply_migration.js -> apply_migration.js`
 - 1-file cycle: `drizzle.config.ts -> drizzle.config.ts`
 - 1-file cycle: `eslint.config.mjs -> eslint.config.mjs`
 - 1-file cycle: `next.config.ts -> next.config.ts`
 - 1-file cycle: `scripts/apply-risc-migration.ts -> scripts/apply-risc-migration.ts`
+- 1-file cycle: `scripts/backup/lib/db-backup.ts -> scripts/backup/lib/db-backup.ts`
+- 1-file cycle: `scripts/backup/lib/rclone.ts -> scripts/backup/lib/rclone.ts`
 - 1-file cycle: `scripts/register-risc.ts -> scripts/register-risc.ts`
 - 1-file cycle: `src/app/(admin)/dashboard/DashboardContent.tsx -> src/app/(admin)/dashboard/DashboardContent.tsx`
 - 1-file cycle: `src/app/(admin)/dashboard/accounts-payable/page.tsx -> src/app/(admin)/dashboard/accounts-payable/page.tsx`
 - 1-file cycle: `src/lib/auth.ts -> src/lib/auth.ts`
 - 1-file cycle: `src/app/(admin)/dashboard/brand/BrandContent.tsx -> src/app/(admin)/dashboard/brand/BrandContent.tsx`
 - 1-file cycle: `src/app/(admin)/dashboard/settings/navigation/NavEditorContent.tsx -> src/app/(admin)/dashboard/settings/navigation/NavEditorContent.tsx`
-- 1-file cycle: `src/app/(client)/complete-registration/page.tsx -> src/app/(client)/complete-registration/page.tsx`
 - 1-file cycle: `src/db/index.ts -> src/db/index.ts`
+- 1-file cycle: `src/app/(client)/complete-registration/page.tsx -> src/app/(client)/complete-registration/page.tsx`
 - 1-file cycle: `src/app/(public)/login/LoginForm.tsx -> src/app/(public)/login/LoginForm.tsx`
 - 1-file cycle: `src/app/api/activity-logs/actors/route.ts -> src/app/api/activity-logs/actors/route.ts`
 - 1-file cycle: `src/app/api/appointments/[id]/final-photos/route.ts -> src/app/api/appointments/[id]/final-photos/route.ts`
 - 1-file cycle: `src/app/api/auth/register/route.ts -> src/app/api/auth/register/route.ts`
-- 1-file cycle: `src/app/api/exchange-rate/backfill/route.ts -> src/app/api/exchange-rate/backfill/route.ts`
 - 1-file cycle: `src/lib/bcv.ts -> src/lib/bcv.ts`
-- 1-file cycle: `src/app/layout.tsx -> src/app/layout.tsx`
-- 1-file cycle: `src/components/PhotoLightbox.test.tsx -> src/components/PhotoLightbox.test.tsx`
 
 ## Hyperedges (group relationships)
-- **Shared photo viewing stack (viewer + zoom math + download naming + tests)** — changelog_photolightbox, changelog_zoom, changelog_download_name, changelog_photothumb, changelog_photocarousel, changelog_photolightbox_test, changelog_lightbox_render_tests [EXTRACTED 1.00]
-- **Independent configuration permissions end to end (keys, parsing, SSR nav)** — changelog_split_settings_permissions, changelog_permissions_lib, changelog_authz_lib, changelog_adminshell, changelog_admin_layout, changelog_permissions_read_policy, readme_feature_split_settings [EXTRACTED 1.00]
-- **Accent/case-insensitive search reused across modules** — changelog_balances_search, changelog_inventory_search, changelog_production_archive, changelog_fold_search, readme_feature_balances, readme_feature_inventory [INFERRED 0.85]
-- **Cadena de autorizacion de permisos de admin** — agents_permission_keys, agents_parse_stored_permissions, agents_get_permissions, agents_has_permission, agents_has_any_permission, agents_adminshell, agents_api_my_permissions [EXTRACTED 1.00]
-- **Flujo de reporte y aprobacion de pagos de clienta** — agents_report_payment_dialog, agents_api_payment_receipts, agents_payment_receipts, agents_payments, agents_recompute_financial_status, agents_apply_paid_to_client [EXTRACTED 1.00]
-- **Archivo de produccion de fotos (endpoint, UI y helpers de fecha)** — agents_api_production_photos, agents_production_tab, agents_gallery_content, agents_day_key_from_timestamp, agents_build_production_caption, agents_photo_download_name, agents_photolightbox [EXTRACTED 1.00]
 - **Google Calendar Push Sync Pipeline** — docs_superpowers_plans_2026_08_02_admin_calendar_bugs_google_calendar_lib, docs_superpowers_plans_2026_08_02_admin_calendar_bugs_get_valid_access_token, docs_superpowers_plans_2026_08_02_admin_calendar_bugs_create_event_on_primary_calendar, docs_superpowers_plans_2026_08_02_admin_calendar_bugs_update_event_on_primary_calendar, docs_superpowers_plans_2026_08_02_admin_calendar_bugs_delete_event_on_primary_calendar, docs_superpowers_plans_2026_08_02_admin_calendar_bugs_appointment_calendar_helpers, docs_superpowers_plans_2026_08_02_admin_calendar_bugs_calendar_sync_wiring, docs_superpowers_plans_2026_08_02_admin_calendar_bugs_google_event_id_columns [EXTRACTED 1.00]
-- **Admin Access Control Model** — todo_permission_system, todo_permission_guard_audit, docs_superpowers_plans_2026_08_02_admin_calendar_bugs_multi_admin_system, docs_superpowers_plans_2026_08_02_admin_calendar_bugs_authz_helpers, docs_superpowers_plans_2026_08_02_admin_calendar_bugs_dashboard_authorization_by_role, docs_superpowers_plans_2026_08_02_admin_calendar_bugs_admins_api, docs_superpowers_plans_2026_08_09_cancel_hard_delete_delete_appointments_endpoint [INFERRED 0.85]
+- **Admin Access Control Model** — docs_superpowers_plans_2026_08_02_admin_calendar_bugs_multi_admin_system, docs_superpowers_plans_2026_08_02_admin_calendar_bugs_authz_helpers, docs_superpowers_plans_2026_08_02_admin_calendar_bugs_dashboard_authorization_by_role, docs_superpowers_plans_2026_08_02_admin_calendar_bugs_admins_api, docs_superpowers_plans_2026_08_09_cancel_hard_delete_delete_appointments_endpoint [INFERRED 0.85]
 - **Flujo de publicación de fotos finales al muro** — docs_superpowers_plans_2026_08_07_gallery_crm_service_photos_completeappointmentdialog, docs_superpowers_plans_2026_08_07_gallery_crm_service_photos_api_appointments_patch, docs_superpowers_plans_2026_08_07_gallery_crm_service_photos_schema_appointmentphotos, docs_superpowers_plans_2026_08_07_gallery_crm_service_photos_api_gallery_get, docs_superpowers_plans_2026_08_07_gallery_crm_service_photos_gallerygrid, docs_superpowers_plans_2026_08_07_gallery_crm_service_photos_inspiration_wall [EXTRACTED 1.00]
 - **Ciclo de vida de las fotos de servicio (subida → service_photos → carrusel del home)** — docs_superpowers_plans_2026_08_07_gallery_crm_service_photos_servicescontent, docs_superpowers_plans_2026_08_07_gallery_crm_service_photos_api_upload, docs_superpowers_plans_2026_08_07_gallery_crm_service_photos_api_services_photos_post, docs_superpowers_plans_2026_08_07_gallery_crm_service_photos_schema_servicephotos, docs_superpowers_plans_2026_08_07_gallery_crm_service_photos_servicecard, docs_superpowers_plans_2026_08_07_gallery_crm_service_photos_public_page [EXTRACTED 1.00]
 - **Datos de contacto del cliente: alta admin, edición en CRM y autoregistro** — docs_superpowers_plans_2026_08_07_gallery_crm_service_photos_api_clients_getpost, docs_superpowers_plans_2026_08_07_gallery_crm_service_photos_api_clients_patch, docs_superpowers_plans_2026_08_07_gallery_crm_service_photos_clientcrmpanel, docs_superpowers_plans_2026_08_07_gallery_crm_service_photos_clientscontent, docs_superpowers_plans_2026_08_07_gallery_crm_service_photos_api_profile_patch, docs_superpowers_plans_2026_08_07_gallery_crm_service_photos_completeregistrationform, docs_superpowers_plans_2026_08_07_gallery_crm_service_photos_complete_registration_flow [EXTRACTED 1.00]
@@ -243,8 +287,39 @@
 - **Legal Settings Module: Table → Endpoints → Public Page → Admin Form** — docs_superpowers_specs_2026_09_02_privacy_policy_design_legalsettings, docs_superpowers_specs_2026_09_02_privacy_policy_design_public_privacy_api, docs_superpowers_specs_2026_09_02_privacy_policy_design_admin_privacy_api, docs_superpowers_specs_2026_09_02_privacy_policy_design_politicas_page, docs_superpowers_specs_2026_09_02_privacy_policy_design_legal_content_form, docs_superpowers_specs_2026_09_02_privacy_policy_design_render_privacy_policy [EXTRACTED 1.00]
 - **Audit Instrumentation Pipeline: logActivity() → activity_logs → Query API → Activity Dashboard** — docs_superpowers_specs_2026_09_23_activity_log_design_mutation_coverage, docs_superpowers_specs_2026_09_23_activity_log_design_log_activity_helper, docs_superpowers_specs_2026_09_23_activity_log_design_activity_logs_table, docs_superpowers_specs_2026_09_23_activity_log_design_activity_logs_api, docs_superpowers_specs_2026_09_23_activity_log_design_activity_logs_actors_api, docs_superpowers_specs_2026_09_23_activity_log_design_activity_log_content, docs_superpowers_specs_2026_09_23_activity_log_design_activity_dashboard_page [EXTRACTED 1.00]
 - **Permission-Gated Admin Module Pattern (page + API + nav item behind one key)** — docs_superpowers_specs_2026_09_23_activity_log_design_activitylog_permission, docs_superpowers_specs_2026_09_02_privacy_policy_design_settings_permission, docs_superpowers_specs_2026_09_23_activity_log_design_activity_dashboard_page, docs_superpowers_specs_2026_09_23_activity_log_design_activity_logs_api, docs_superpowers_specs_2026_09_02_privacy_policy_design_admin_privacy_api [INFERRED 0.75]
+- **Payment Flow Related Features** — changelog_payment_allocations, changelog_payment_split_repartition, changelog_service_purchase_link, changelog_edit_payment [INFERRED 0.85]
+- **Configuración independiente por módulo (brand, settings, exchange-rates, legal, navigation)** — readme_nails_app, readme_crm_clientes, readme_cuentas_cobrar, readme_inventario, readme_seo_robots_sitemap, readme_media_privada, readme_tracking_tags [INFERRED 0.75]
+- **Experiencia pública del cliente (reserva, muro, reseña, portal, registro duplicado)** — readme_nails_app, readme_muro_inspiracion, readme_fusion_clientes, readme_pasaporte_unas, readme_seo_robots_sitemap, readme_media_privada [INFERRED 0.85]
+- **Stack técnico base (Next.js 14+, TypeScript, Tailwind CSS, SQLite, Drizzle, NextAuth, Google Calendar, WhatsApp, Cloudflare Tunnel)** — readme_nextjs_14, readme_typescript, readme_tailwind_css, readme_sqlite, readme_drizzle_orm, readme_nextauth_v5, readme_google_calendar_api, readme_whatsapp_deep_links, readme_cloudflare_tunnel [EXTRACTED 0.95]
+- **Sistema integral del salón de uñas: datos, pagos, inventario, fotos y analítica** — agents_nails_app, agents_modelo_datos, agents_pagos, agents_inventario, agents_media_privada, agents_analytics_tags [INFERRED 0.85]
+- **Flujo de combinación: servicio + complementarios + resolución + validación** — docs_superpowers_plans_2026_09_28_booking_combinations_and_fanout_primary_service, docs_superpowers_plans_2026_09_28_booking_combinations_and_fanout_complementary_service, docs_superpowers_plans_2026_09_28_booking_combinations_and_fanout_resolve_booking_services, docs_superpowers_plans_2026_09_28_booking_combinations_and_fanout_max_contiguous_mins, docs_superpowers_plans_2026_09_28_booking_combinations_and_fanout_combo_resolution [EXTRACTED 0.95]
+- **Flujo de retiro de servicio (endpoint + recálculo + auditoría + calendario)** — docs_superpowers_plans_2026_09_29_service_removal_and_booking_fixes_service_removal_endpoint, docs_superpowers_plans_2026_09_29_service_removal_and_booking_fixes_remaining_combination, docs_superpowers_plans_2026_09_29_service_removal_and_booking_fixes_service_removal_feature [EXTRACTED 0.95]
+- **Pipeline completo de respaldo y restauración: librerías, scripts, APIs, UI, rclone, seguridad y auditoría** — docs_superpowers_plans_2026_10_08_backups_restore_permission_backups, docs_superpowers_plans_2026_10_08_backups_restore_backup_settings, docs_superpowers_plans_2026_10_08_backups_restore_backup_runs, docs_superpowers_plans_2026_10_08_backups_restore_backup_paths_lib, docs_superpowers_plans_2026_10_08_backups_restore_backup_manifest_lib, docs_superpowers_plans_2026_10_08_backups_restore_backup_platform_lib, docs_superpowers_plans_2026_10_08_backups_restore_runner_node, docs_superpowers_plans_2026_10_08_backups_restore_db_backup_lib, docs_superpowers_plans_2026_10_08_backups_restore_files_copy_lib, docs_superpowers_plans_2026_10_08_backups_restore_restore_runner_node, docs_superpowers_plans_2026_10_08_backups_restore_files_restore_lib, docs_superpowers_plans_2026_10_08_backups_restore_ps1_backup_windows, docs_superpowers_plans_2026_10_08_backups_restore_ps1_restore_windows, docs_superpowers_plans_2026_10_08_backups_restore_ps1_sync_schedule, docs_superpowers_plans_2026_10_08_backups_restore_rclone_lib, docs_superpowers_plans_2026_10_08_backups_restore_rclone_util, docs_superpowers_plans_2026_10_08_backups_restore_api_backup_settings_route, docs_superpowers_plans_2026_10_08_backups_restore_api_backup_run_route, docs_superpowers_plans_2026_10_08_backups_restore_api_backup_runs_route, docs_superpowers_plans_2026_10_08_backups_restore_api_backup_restore_route, docs_superpowers_plans_2026_10_08_backups_restore_api_backup_test_drive_route, docs_superpowers_plans_2026_10_08_backups_restore_api_backup_sync_schedule_route, docs_superpowers_plans_2026_10_08_backups_restore_ui_admin_users_content, docs_superpowers_plans_2026_10_08_backups_restore_ui_backup_restore_section, docs_superpowers_plans_2026_10_08_backups_restore_security_manifest, docs_superpowers_plans_2026_10_08_backups_restore_security_path_traversal, docs_superpowers_plans_2026_10_08_backups_restore_security_audit_logs, docs_superpowers_plans_2026_10_08_backups_restore_drive_rclone_scope, docs_superpowers_plans_2026_10_08_backups_restore_local_base_path [EXTRACTED 1.00]
+- **Flujo de UI de respaldo/restauración: AdminUsersContent con pestaña, sección, permiso backups y seguridad** — docs_superpowers_plans_2026_10_08_backups_restore_permission_backups, docs_superpowers_plans_2026_10_08_backups_restore_ui_admin_users_content, docs_superpowers_plans_2026_10_08_backups_restore_ui_backup_restore_section, docs_superpowers_plans_2026_10_08_backups_restore_security_manifest, docs_superpowers_plans_2026_10_08_backups_restore_security_path_traversal [EXTRACTED 1.00]
+- **Payment Allocation Flow** — docs_superpowers_plans_2026_10_08_payment_allocations_payment_allocations, docs_superpowers_plans_2026_10_08_payment_allocations_service_purchases, docs_superpowers_plans_2026_10_08_payment_allocations_recompute_financial_status [EXTRACTED 1.00]
+- **Balances Table Formatting Requirements** — problem_cliente_nombre, problem_fecha_formato, problem_numero_servicio, problem_tasa, problem_ref, problem_estado, field_client_name, field_date_formatted, field_seq_id, field_rate, field_kind [INFERRED 0.90]
+- **Balances Implementation Plan (3 Sequential Tasks)** — task_t1_endpoint, task_t2_balances_content, task_t3_filters, file_route_balances, file_balances_content, spec_endpoint_balances [INFERRED 0.92]
+- **Balances Implementation Constraints** — constraint_no_migrations, constraint_timezone_caracas, constraint_no_date_fns, constraint_deterministic_seqid [INFERRED 0.88]
+- **Combined Chronological Movements Source** — docs_superpowers_plans_2026_10_26_balances_tabla_movimientos_service_purchases, docs_superpowers_plans_2026_10_26_balances_tabla_movimientos_payments, docs_superpowers_plans_2026_10_26_balances_tabla_movimientos_payment_allocations [EXTRACTED 0.95]
+- **Flujo de edición y eliminación de pagos admin en Balances** — docs_superpowers_plans_2026_10_31_balances_admin_payments_tab_balancescontent, docs_superpowers_plans_2026_10_31_balances_admin_payments_tab_editpaymentdialog, docs_superpowers_plans_2026_10_31_balances_admin_payments_tab_get_api_payments [INFERRED 0.85]
+- **Flujo de filtro y servicios futuros en balances** — month_filter_balances, future_items_balances, service_purchase_start_time_filter, pending_default_filter [EXTRACTED 1.00]
+- **Enfoque C híbrido** — docs_superpowers_specs_2026_10_31_register_payment_complementary_design_approach_c, docs_superpowers_specs_2026_10_31_register_payment_complementary_design_registerpaymentdialog, docs_superpowers_specs_2026_10_31_register_payment_complementary_design_service_purchases, docs_superpowers_specs_2026_10_31_register_payment_complementary_design_covered_purchase_ids [EXTRACTED 0.95]
+- **Estrategias evaluadas para resolver el fan-out** — docs_superpowers_specs_2026_09_28_appointment_purchase_fanout_design_estrategia_a_group_concat, docs_superpowers_specs_2026_09_28_appointment_purchase_fanout_design_estrategia_b_subquery, docs_superpowers_specs_2026_09_28_appointment_purchase_fanout_design_estrategia_c_segunda_query [INFERRED 0.85]
+- **Booking Design Features** — feature_service_role, feature_combination_helper, feature_contiguous_schedule, feature_multiple_purchases, feature_purchase_fanout, feature_cancellation_archive, feature_reschedule, feature_apis, feature_ui [INFERRED 0.92]
+- **Diseño de correccion de servicio y reserva - grupo de features** — docs_superpowers_specs_2026_09_29_service_removal_and_booking_fixes_design_feature_1_summarize_purchases, docs_superpowers_specs_2026_09_29_service_removal_and_booking_fixes_design_feature_2_portal_client, docs_superpowers_specs_2026_09_29_service_removal_and_booking_fixes_design_feature_3_delete_service, docs_superpowers_specs_2026_09_29_service_removal_and_booking_fixes_design_feature_4_ui_remove, docs_superpowers_specs_2026_09_29_service_removal_and_booking_fixes_design_feature_5_wizard_step1 [EXTRACTED 0.95]
+- **Payment mutation flow (PATCH / DELETE + audit + financial status)** — docs_superpowers_specs_2026_10_05_editar_y_borrar_pagos_aprobados_design_payments, docs_superpowers_specs_2026_10_05_editar_y_borrar_pagos_aprobados_design_payment_receipts, docs_superpowers_specs_2026_10_05_editar_y_borrar_pagos_aprobados_design_activity_logs, docs_superpowers_specs_2026_10_05_editar_y_borrar_pagos_aprobados_design_balancescontent, docs_superpowers_specs_2026_10_05_editar_y_borrar_pagos_aprobados_design_editpaymentdialog, docs_superpowers_specs_2026_10_05_editar_y_borrar_pagos_aprobados_design_resolvepaymentamount [EXTRACTED 0.95]
+- **Category/Subcategory Suggestion Flow** — docs_superpowers_specs_2026_10_07_inventory_category_suggestions_design_inventory_category_suggestions, docs_superpowers_specs_2026_10_07_inventory_category_suggestions_design_duplicate_prevention, docs_superpowers_specs_2026_10_07_inventory_category_suggestions_design_normalization, docs_superpowers_specs_2026_10_07_inventory_category_suggestions_design_client_side_search, docs_superpowers_specs_2026_10_07_inventory_category_suggestions_design_api_categories, docs_superpowers_specs_2026_10_07_inventory_category_suggestions_design_category_chips [INFERRED 0.75]
+- **lightbox_feature_cluster** — spec_inventory_image_lightbox, PhotoLightbox, InventoryImageViewer, photo_thumbnail_click, src_lib_zoom, download_button [INFERRED]
+- **media_storage_cluster** — inventory_items_photoUrl, POST_api_upload, private_media_urls, public_uploads [INFERRED]
+- **edge_case_cluster** — multiple_images, keyboard_navigation, fallback_missing_image [INFERRED]
+- **Cross-phase dependencies** — n2, n5, n8 [INFERRED]
+- **Rollback targets** — n3, n6, n9 [INFERRED]
+- **Restock usage cycle** — docs_superpowers_specs_2026_10_07_inventory_max_uses_reset_design_createinventoryin, docs_superpowers_specs_2026_10_07_inventory_max_uses_reset_design_usesconsumed, docs_superpowers_specs_2026_10_07_inventory_max_uses_reset_design_isexhausted, docs_superpowers_specs_2026_10_07_inventory_max_uses_reset_design_fresh_cycle [INFERRED 0.85]
+- **Register Payment Flow (Enfoque C)** — docs_superpowers_specs_2026_10_31_register_payment_complementary_design_register_payment_dialog, docs_superpowers_specs_2026_10_31_register_payment_complementary_design_covered_purchase_ids, docs_superpowers_specs_2026_10_31_register_payment_complementary_design_service_purchases, docs_superpowers_specs_2026_10_31_register_payment_complementary_design_allocate_to_purchases [INFERRED 0.85]
+- **Flujo de registro de pago con vinculación opcional a cita** — docs_superpowers_specs_2026_10_31_register_payment_selector_design_register_payment_dialog, docs_superpowers_specs_2026_10_31_register_payment_selector_design_appointments_sin_pagos, docs_superpowers_specs_2026_10_31_register_payment_selector_design_post_api_payments [EXTRACTED 1.00]
+- **** —  [EXTRACTED 1.00]
 
-## Communities (148 total, 24 thin omitted)
+## Communities (219 total, 51 thin omitted)
 
 ### Community 0 - "Endpoints API del dashboard"
 Cohesion: 0.08
@@ -252,479 +327,569 @@ Nodes (73): Modulo de cuentas por cobrar (CXC), src/app/(admin)/layout.tsx (NAV_
 
 ### Community 1 - "Páginas admin y adaptador Drizzle"
 Cohesion: 0.06
-Nodes (39): auth/drizzle/adapter, next/auth/providers/credentials, next/navigation, AccountsPayablePage(), ActivityPage(), BalancesPage(), ClientsPage(), ExchangeRatesPage() (+31 more)
+Nodes (41): auth/drizzle/adapter, next/auth/providers/credentials, next/navigation, AccountsPayablePage(), Page(), BalancesPage(), ClientsPage(), ExchangeRatesPage() (+33 more)
 
 ### Community 2 - "Permisos, navegación y cuentas por cobrar"
 Cohesion: 0.07
-Nodes (63): Filtrado de NAV_ITEMS en src/app/(admin)/layout.tsx, PATCH /api/admins (guarda isSuperAdmin), AdminUsersContent (editor de permisos por modulo), canAdjustInventory(session) en src/lib/authz.ts, getPermissions(session) en src/lib/authz.ts, hasPermission(session, perm) en src/lib/authz.ts, BalancesContent (pestana 'Pagos recibidos'), getTodayRate() en src/lib/bcv.ts (+55 more)
+Nodes (27): drizzle/orm, next/server, firstName(), GET(), POST(), GET(), POST(), DELETE() (+19 more)
 
 ### Community 3 - "API de compras, inventario y financieros"
 Cohesion: 0.07
-Nodes (61): AccountsPayableContent (/dashboard/accounts-payable: porPagar | pagos | bancos), NAV_ITEMS de src/app/(admin)/layout.tsx (4 entradas nuevas del sidebar), GET/POST /api/bank-accounts (cuenta, tipo, moneda USD|VES), PATCH/DELETE /api/bank-accounts/[id] (bloqueado si tiene supplier_payments), GET/POST /api/bills (filtros status/supplierId/type/month; crea items y stock), GET/PATCH/DELETE /api/bills/[id] (items y pagos; revierte inventario al borrar), GET /api/exchange-rate (tasa del dia para los dialogos en Bs), GET/POST /api/expense-categories (?includeInactive=1) (+53 more)
+Nodes (63): Filtrado de NAV_ITEMS en src/app/(admin)/layout.tsx, PATCH /api/admins (guarda isSuperAdmin), AdminUsersContent (editor de permisos por modulo), canAdjustInventory(session) en src/lib/authz.ts, getPermissions(session) en src/lib/authz.ts, hasPermission(session, perm) en src/lib/authz.ts, BalancesContent (pestana 'Pagos recibidos'), getTodayRate() en src/lib/bcv.ts (+55 more)
 
 ### Community 4 - "Rutas de perfil y reserva"
-Cohesion: 0.08
-Nodes (27): bcryptjs, drizzle/orm, POST(), POST(), DELETE(), GET(), POST(), GET() (+19 more)
+Cohesion: 0.07
+Nodes (61): AccountsPayableContent (/dashboard/accounts-payable: porPagar | pagos | bancos), NAV_ITEMS de src/app/(admin)/layout.tsx (4 entradas nuevas del sidebar), GET/POST /api/bank-accounts (cuenta, tipo, moneda USD|VES), PATCH/DELETE /api/bank-accounts/[id] (bloqueado si tiene supplier_payments), GET/POST /api/bills (filtros status/supplierId/type/month; crea items y stock), GET/PATCH/DELETE /api/bills/[id] (items y pagos; revierte inventario al borrar), GET /api/exchange-rate (tasa del dia para los dialogos en Bs), GET/POST /api/expense-categories (?includeInactive=1) (+53 more)
 
 ### Community 5 - "Migraciones base del esquema"
-Cohesion: 0.07
-Nodes (35): `account`, `appointments`, `blockouts`, `services`, `session`, `users`, `verificationToken`, `waitlist` (+27 more)
+Cohesion: 0.06
+Nodes (44): node/fs, node/path, vitest/config, canView(), findOwner(), GET(), Owner, RouteParams (+36 more)
 
 ### Community 6 - "Uso de inventario por cita y agotado"
+Cohesion: 0.05
+Nodes (40): `account`, `appointments`, `blockouts`, `services`, `session`, `users`, `verificationToken`, `waitlist` (+32 more)
+
+### Community 7 - "Fotos de citas, galería y servicios"
 Cohesion: 0.06
 Nodes (49): PATCH /api/appointments/[id] (complete flow), PATCH /api/inventory/items/[id], POST /api/inventory/items, applyManualMovement(itemId, kind, quantity, notes, createdBy), Table appointment_usage (appointment_id, inventory_item_id, quantity), Rationale: auto-generated product code (PRD-<n>), BillFormDialog, CompleteAppointmentDialog (used-products section) (+41 more)
 
-### Community 7 - "Fotos de citas, galería y servicios"
+### Community 8 - "Diálogos de agenda y tasas"
+Cohesion: 0.07
+Nodes (47): ADMIN_EMAIL Sign-in Promotion to Admin, /dashboard/admin-users Management Page, /api/admins Superadmin-Only Route (GET/POST/DELETE), Appointment-Specific Calendar Helpers (client + admin events), AppointmentCard onReschedule Prop, appointment_photos 1:N Table, POST /api/appointments Multi-Photo Create, appointments Indices (client_id, start_time) (+39 more)
+
+### Community 9 - "Pruebas de authz y del visor"
 Cohesion: 0.07
 Nodes (45): GET /api/appointments/[id]/photos (solo kind='reference'), PATCH /api/appointments/[id] (completar con finalPhotos), GET/POST /api/clients (listado con ?q= y alta manual), PATCH /api/clients/[id] (name, phone, address, techNotes), GET /api/gallery (muro a nivel de foto, cursor + filtro), PATCH /api/profile (autoedición de phone/address), GET /api/services (devuelve photos por servicio), DELETE /api/services/[id]/photos/[photoId] (+37 more)
 
-### Community 8 - "Diálogos de agenda y tasas"
-Cohesion: 0.07
-Nodes (28): AccountsPayableContent(), BankAccount, Bill, Payment, round2(), BlockoutDialog(), submit(), Props (+20 more)
-
-### Community 9 - "Pruebas de authz y del visor"
-Cohesion: 0.12
-Nodes (28): IDENTITY, lockScroll(), PhotoLightbox(), PhotoLightboxState, Props, fileExtension(), isSameOriginUrl(), KNOWN_EXTENSIONS (+20 more)
-
 ### Community 10 - "Módulo de log de actividad"
+Cohesion: 0.09
+Nodes (31): bcryptjs, POST(), DELETE(), PATCH(), DELETE(), DELETE(), POST(), RouteParams (+23 more)
+
+### Community 11 - "Wizard de reserva"
+Cohesion: 0.06
+Nodes (24): crypto, fs, google/auth/library, path, EVENTS, alreadySeen(), invalidateUser(), lockUser() (+16 more)
+
+### Community 12 - "Esquema Drizzle de tablas"
+Cohesion: 0.08
+Nodes (33): EMPTY, GET(), PUT(), DELETE(), GET(), PATCH(), POST(), POST() (+25 more)
+
+### Community 13 - "Módulo legal y política de privacidad"
+Cohesion: 0.05
+Nodes (39): drizzle/orm/sqlite/core, accounts, activityLogs, appointmentPhotos, appointments, appointmentUsage, appSettings, backupRuns (+31 more)
+
+### Community 14 - "Portal del cliente"
 Cohesion: 0.11
 Nodes (36): User Activity Log Module (Audit Log), activity_logs table (auditoría), /dashboard/activity page (server component), activityLog permission key, ActivityLogContent (client UI), ActivityLogFilters, actor_name snapshot column, Admin layout NAV_ITEMS entry 'Actividad' (+28 more)
 
-### Community 11 - "Wizard de reserva"
-Cohesion: 0.09
-Nodes (22): BookingWizard(), handleJoinWaitlist(), handleSlotSelect(), GalleryItem, MONTHS, Service, signInGoogle(), Slot (+14 more)
-
-### Community 12 - "Esquema Drizzle de tablas"
-Cohesion: 0.06
-Nodes (34): drizzle/orm/sqlite/core, accounts, activityLogs, appointmentPhotos, appointments, appointmentUsage, bankAccounts, billItems (+26 more)
-
-### Community 13 - "Módulo legal y política de privacidad"
+### Community 15 - "Muro de inspiración y producción"
 Cohesion: 0.18
 Nodes (34): GET/PUT /api/admin/legal/privacy (Admin Endpoint), brandSettings Key/Value Pattern (Schema Precedent), /dashboard/legal LegalContent Admin Form, legalSettings (legal_settings) Singleton Table, Missing-Row Defaults and Non-Crashing Banner, OCR Source: 20 PNGs in img-pp/ (img-pp-ocr/_all.txt), /politicas Public Privacy Policy Page, privacy-policy-page Reusable Skill (+26 more)
 
-### Community 14 - "Portal del cliente"
-Cohesion: 0.07
-Nodes (21): react, ExchangeRatesContent(), RateRow, defaultMonth, FinancialsContent(), PnLBreakdownItem, PnLResult, Appointment (+13 more)
-
-### Community 15 - "Muro de inspiración y producción"
-Cohesion: 0.08
-Nodes (22): next/image, BrandContent(), BrandPage(), EMPTY_FILTERS, Filters, GalleryContent(), GalleryPhoto, ProductionPhoto (+14 more)
-
 ### Community 16 - "Ajustes de costo de inventario"
 Cohesion: 0.11
-Nodes (24): InventoryPage(), DELETE(), GET(), PATCH(), RouteParams, GET(), POST(), GET() (+16 more)
+Nodes (25): InventoryPage(), DELETE(), GET(), PATCH(), RouteParams, GET(), POST(), GET() (+17 more)
 
 ### Community 17 - "Tasas BCV, cron y utils"
 Cohesion: 0.12
-Nodes (25): node/crypto, node/fs_promises, node/https, node/os, node/path, vitest/config, GET(), isValidSecret() (+17 more)
+Nodes (23): DELETE(), GET(), POST(), GET(), DELETE(), GET(), PATCH(), GET() (+15 more)
 
 ### Community 18 - "Handlers de rutas API y auditoría"
-Cohesion: 0.11
-Nodes (22): DELETE(), PATCH(), RouteParams, DELETE(), GET(), PATCH(), GET(), POST() (+14 more)
+Cohesion: 0.10
+Nodes (17): react/dom/server, Admin, AdminUsersContent(), BackupRestoreSection(), TrackingTagsSection(), fillGoogleExample(), TrackingTags(), PERMISSION_LABELS (+9 more)
 
 ### Community 19 - "Configuración de TypeScript"
+Cohesion: 0.09
+Nodes (19): next/image, react, BrandContent(), BrandPage(), AddServiceDialog(), Client, nowDateTimeLocal(), Props (+11 more)
+
+### Community 20 - "Archivo de producción de fotos"
+Cohesion: 0.08
+Nodes (13): AccountsPayableContent(), BankAccount, Bill, Payment, round2(), Client, ClientsContent(), EditingState (+5 more)
+
+### Community 21 - "Ajustes legales singleton"
 Cohesion: 0.07
 Nodes (28): dom, dom.iterable, esnext, **/*.mts, .next/dev/types/**/*.ts, next-env.d.ts, .next/types/**/*.ts, node_modules (+20 more)
 
-### Community 20 - "Archivo de producción de fotos"
-Cohesion: 0.10
-Nodes (27): /api/gallery-photos (GET/POST/DELETE), GET /api/production-photos (archivo de produccion), AppointmentCard, BalancesContent, buildProductionCaption, DashboardContent, Paginacion por dia con dias completos, dayKeyFromTimestamp (src/lib/production-photos.ts) (+19 more)
+### Community 22 - "Cursos grupales y CXC por alumno"
+Cohesion: 0.15
+Nodes (22): IDENTITY, lockScroll(), PhotoLightbox(), PhotoLightboxState, Props, clampPan(), clampScale(), containOffset() (+14 more)
 
-### Community 21 - "Ajustes legales singleton"
+### Community 23 - "Dependencias de desarrollo"
+Cohesion: 0.13
+Nodes (21): node/crypto, node/fs_promises, node/https, node/os, GET(), GET(), main(), addDays() (+13 more)
+
+### Community 24 - "RISC y utilidades de sistema"
 Cohesion: 0.23
 Nodes (27): Admin layout NAV_ITEMS (sidebar nav), GET + PUT /api/admin/legal/privacy (admin, settings-gated), db + schema singleton access (@/db/index), fmtDate (es-ES long date formatter), hasPermission(session, key) authorization guard, LegalContent (admin legal form, client component), Privacy Policy Legal Module, LegalPage (/dashboard/legal server wrapper) (+19 more)
 
-### Community 22 - "Cursos grupales y CXC por alumno"
+### Community 25 - "Handlers de rutas API y auditoría"
+Cohesion: 0.11
+Nodes (19): EMPTY_FILTERS, Filters, GalleryContent(), GalleryPhoto, ProductionPhoto, ProductionTab(), ServiceOption, Tab (+11 more)
+
+### Community 26 - "Pagos y estado financiero del cliente"
 Cohesion: 0.13
 Nodes (26): La agenda muestra la sesion de curso como bloque de grupo con numero de alumnos, Balances muestra la deuda desde el agendado con desglose por item y estado financiero, Al cancelar, el service_purchases del cliente pasa a financial_status void (historial, no CXC), Al completar un curso el admin cobra a los alumnos que quiera y deja el resto pendiente, Tabla course_enrollments (alumnos de una sesion de curso), Dialogo Agendar sesion de curso (multi-select de alumnos, precio por alumno), El curso es un tipo de servicio grupal, no un modulo aparte: evita duplicar facturacion (YAGNI en MVP), Curso = sesion grupal programada: una fecha y hora fija con varios alumnos juntos (+18 more)
 
-### Community 23 - "Dependencias de desarrollo"
+### Community 27 - "Visor de fotos y muro prellenado"
+Cohesion: 0.10
+Nodes (19): fs/promises, GET(), GET(), DEFAULTS, GET(), getAll(), PUT(), DELETE() (+11 more)
+
+### Community 28 - "CRM de clientes y servicios"
+Cohesion: 0.08
+Nodes (21): Column: is_complementary (integer, default 0), Column: is_primary (integer, default 1), Column: service_items (JSON array), Concept: anchorServiceId (first complementary if no primary), Concept: maxContiguousMins (hard block contract), Feature 8 - API Changes (slots, appointments, services, production-photos), Feature 6 - Cancellation Archive (service_items, service_name, service_price), Feature 2 - Booking Combination Helper (resolveBookingServices) (+13 more)
+
+### Community 29 - "Tablas de pagos y facturas"
 Cohesion: 0.08
 Nodes (25): drizzle-kit, eslint, eslint-config-next, jsdom, devDependencies, drizzle-kit, eslint, eslint-config-next (+17 more)
 
-### Community 24 - "RISC y utilidades de sistema"
-Cohesion: 0.10
-Nodes (21): fs, google/auth/library, EVENTS, alreadySeen(), invalidateUser(), lockUser(), oauthClient, POST() (+13 more)
-
-### Community 25 - "Handlers de rutas API y auditoría"
-Cohesion: 0.10
-Nodes (19): fs/promises, path, GET(), GET(), firstName(), GET(), POST(), DELETE() (+11 more)
-
-### Community 26 - "Pagos y estado financiero del cliente"
-Cohesion: 0.15
-Nodes (19): DELETE(), POST(), RouteParams, DELETE(), PATCH(), RouteParams, DELETE(), DELETE() (+11 more)
-
-### Community 27 - "Visor de fotos y muro prellenado"
-Cohesion: 0.12
-Nodes (24): Accepted risk: vitest 2.1.9 critical advisory, BookingWizard component, src/lib/download-name.ts (slugified download name), /api/gallery-photos endpoints, Pre-filling the wall with gallery_photos, gallery_photos table, GalleryGrid component (public wall), Fix: Google sign-in from /book threw UnknownAction (+16 more)
-
-### Community 28 - "CRM de clientes y servicios"
-Cohesion: 0.10
-Nodes (13): Client, ClientsContent(), EditingState, EMPTY_FORM, Service, ClientCRMPanel(), ClientData, PhotoGroup (+5 more)
-
-### Community 29 - "Tablas de pagos y facturas"
-Cohesion: 0.13
-Nodes (22): AccountsPayableContent, /api/bills (POST/DELETE), /api/payment-receipts (GET/POST/PATCH/DELETE), applyPaidToClient, bank_accounts (tabla), bill_items (lineas de factura), bills (cuentas por pagar), expense_categories (tabla) (+14 more)
-
 ### Community 30 - "Script de rebuild de graphify"
+Cohesion: 0.13
+Nodes (21): POST(), POST(), GalleryItem, MONTHS, Service, signInGoogle(), Slot, WEEKDAYS (+13 more)
+
+### Community 31 - "UI de cuentas por cobrar"
+Cohesion: 0.15
+Nodes (15): nextConfig, next, metadata, metadata, robots(), sitemap(), buildRobots(), buildSitemap() (+7 more)
+
+### Community 32 - "Rutas admin y registro de uso"
+Cohesion: 0.12
+Nodes (18): submit(), BlockoutDialog(), submit(), Props, TIME_OPTIONS, Client, NewAppointmentDialog(), submit() (+10 more)
+
+### Community 33 - "Seed de datos financieros"
+Cohesion: 0.12
+Nodes (13): next/auth/react, next/link, NavItem, AdminLayout(), LoginForm(), AdminShell(), NAV_ITEMS, GoogleSignInButton() (+5 more)
+
+### Community 34 - "Stack, autenticación y lista de espera"
 Cohesion: 0.20
 Nodes (21): Path, main(), graphify: reconstruccion incremental del grafo de conocimiento. Corre la parte…, Recupera o reetiqueta las comunidades que quedaron como 'Community N'., Ruta de extraction-spec.md del paquete graphify instalado., run(), spec_path(), step_ast() (+13 more)
 
-### Community 31 - "UI de cuentas por cobrar"
-Cohesion: 0.10
-Nodes (13): BalanceClient, BalanceItem, BalancesContent(), Payment, Receipt, AddServiceDialog(), Client, nowDateTimeLocal() (+5 more)
-
-### Community 32 - "Rutas admin y registro de uso"
+### Community 35 - "Cuentas por pagar y P&L"
 Cohesion: 0.14
-Nodes (16): DELETE(), GET(), POST(), GET(), DELETE(), PATCH(), GET(), GET() (+8 more)
+Nodes (17): Appointment, Blockout, DashboardContent(), handleCancel(), refreshAll(), shiftWeek(), datesOfWeek(), fmtDate() (+9 more)
 
-### Community 33 - "Seed de datos financieros"
+### Community 36 - "Agenda del día y semana"
+Cohesion: 0.12
+Nodes (11): InventoryContent(), addUseLine(), confirmReopen(), toggleExhausted(), BillFormDialog(), addItem(), BillPayload, fmtDateInput() (+3 more)
+
+### Community 37 - "Seguridad de dependencias y BCV"
 Cohesion: 0.09
 Nodes (18): acrylicId, ADMIN_ID, bankUsd, bankVes, bill1, bill1Items, bill1Total, bill2 (+10 more)
 
-### Community 34 - "Stack, autenticación y lista de espera"
-Cohesion: 0.11
-Nodes (21): Accepted risk: drizzle-kit 0.31.11 + esbuild 0.18.20, Multi-device Google auth via Host header, Email/password login (Credentials provider), Google Calendar push sync (client + admin), Maintenance rule: update AGENTS.md, CHANGELOG.md and README.md together, src/db/schema.ts (Drizzle schema), Waiting list for fully booked days, /api/waitlist endpoints (+13 more)
-
-### Community 35 - "Cuentas por pagar y P&L"
+### Community 38 - "Validación de subidas por magic bytes"
 Cohesion: 0.18
 Nodes (21): Bancos: catalogo de cuentas para origen/destino de pagos, no conciliacion, Tabla bank_accounts (cuentas bancarias), BillFormDialog (alta y edicion de factura con lineas de inventario), Tabla bill_items (lineas de factura de inventario), Tabla bills (facturas de compra y gastos, type inventory o fixed), Cuentas por pagar = facturas de insumos + gastos fijos en una tabla unica bills, Spec Compras, Cuentas por Pagar, Inventario y Estados Financieros (2026-08-09), Tabla expense_categories (categorias de gasto) (+13 more)
 
-### Community 36 - "Agenda del día y semana"
-Cohesion: 0.14
-Nodes (16): Appointment, Blockout, DashboardContent(), handleCancel(), refreshAll(), shiftWeek(), datesOfWeek(), fmtDate() (+8 more)
-
-### Community 37 - "Seguridad de dependencias y BCV"
-Cohesion: 0.11
-Nodes (20): BCV exchange-rate backfill of missing dates, src/lib/bcv.ts (refreshTodayRate, backfillMissingRates), GET /api/exchange-rate/backfill, exchange_rates table, Google RISC (Cross-Account Protection) receiver, src/lib/image-upload.ts (magic-byte validation, 17 tests), next.config.ts (nosniff for /uploads, images.remotePatterns), Next.js 16.3.6 upgrade (unauthenticated RCE patches) (+12 more)
-
-### Community 38 - "Validación de subidas por magic bytes"
-Cohesion: 0.17
-Nodes (11): POST(), ACCEPTED_IMAGE_EXTENSIONS, AcceptedImageExtension, ascii(), asciiBytes(), DetectImageResult, detectImageType(), isIsoBmff() (+3 more)
-
 ### Community 39 - "Dependencias de producción"
+Cohesion: 0.12
+Nodes (13): InventoryItem, Movement, Service, UseLine, EditCostDialog(), Props, CategoryChips(), CategoryChipsProps (+5 more)
+
+### Community 40 - "Eliminación de clientes y servicios"
+Cohesion: 0.16
+Nodes (14): GalleryItem, GET(), AppointmentSummaryRow, comparePurchaseRows(), pickGroup(), PurchaseSummary, PurchaseSummaryItem, PurchaseSummaryRow (+6 more)
+
+### Community 41 - "Sesiones de curso"
+Cohesion: 0.10
+Nodes (13): Appointment, Photo, ProfileContent(), ProfileUser, Props, Receipt, StatementItem, UpcomingAppointment (+5 more)
+
+### Community 42 - "Scripts npm"
+Cohesion: 0.16
+Nodes (14): CompleteAppointmentDialog(), confirm(), Props, RegisterPaymentDialog(), submit(), allocatePayments(), kindFor(), PAYMENT_EPS (+6 more)
+
+### Community 43 - "Header y layouts públicos"
+Cohesion: 0.10
+Nodes (14): Database, db, items, pays, row, better/sqlite3, db, sqlite3 (+6 more)
+
+### Community 44 - "Pruebas jsdom del visor"
+Cohesion: 0.10
+Nodes (20): scripts, build, db:backfill:allocations, db:backfill:media, db:backfill:rates, db:generate, db:migrate, db:reset (+12 more)
+
+### Community 45 - "Servicio realizado y citas pendientes"
 Cohesion: 0.11
 Nodes (19): @auth/drizzle-adapter, bcryptjs, better-sqlite3, drizzle-orm, google-auth-library, next, next-auth, dependencies (+11 more)
 
-### Community 40 - "Eliminación de clientes y servicios"
+### Community 46 - "Permisos por administrador"
 Cohesion: 0.15
 Nodes (19): Proteccion de usuarios con role admin (403), DELETE /api/clients/[id], DELETE /api/services/[id], schema.appointments, Cancelar cita desde la agenda con confirmacion, ClientCRMPanel (eliminar cliente + prop onDeleted), ClientsContent (eliminar cliente desde la lista), ConfirmDialog (+11 more)
 
-### Community 41 - "Sesiones de curso"
+### Community 47 - "MVP de reserva y muro"
 Cohesion: 0.15
 Nodes (19): AppointmentCard (badge Curso - N alumnos), GET /api/appointments (isGroup + studentCount), schema.courseEnrollments (alumnos por sesion, unique appointment+client), /api/course-sessions/[id]/enrollments (POST/DELETE alumno pre-completar), /api/course-sessions (POST crear sesion, GET listar con saldo por alumno), CourseSessionDialog, DashboardContent (bloque grupo + boton nueva sesion de curso), Migracion drizzle/00NN_*.sql (db:generate + db:migrate) (+11 more)
 
-### Community 42 - "Scripts npm"
-Cohesion: 0.11
-Nodes (18): scripts, build, db:backfill:rates, db:generate, db:migrate, db:reset, db:seed, db:seed:client (+10 more)
-
-### Community 43 - "Header y layouts públicos"
-Cohesion: 0.15
-Nodes (8): next/link, AdminLayout(), AdminShell(), NAV_ITEMS, Header(), HeaderProps, NavItem, SignOutButton()
-
-### Community 44 - "Pruebas jsdom del visor"
+### Community 48 - "UI de cuentas por pagar"
 Cohesion: 0.12
-Nodes (12): react/dom/client, DEFAULT_VIEWPORT, FakeResizeObserver, lightboxImage(), loadImage(), NATURAL, ObserverRecord, observers (+4 more)
+Nodes (19): Resumen — filtro por mes, ingresos mes actual, clientes pendientes/atendidos, Diseño: Pestaña Resumen — filtro por mes, ingresos mes actual, clientes pendientes/atendidos, Archivos modificados: `route.ts` (filtro `month`) y `DashboardContent.tsx` (vista `summary`), Clientes Atendidos (citas completadas del mes: `status = 'completed'`), Clientes Pendientes (citas no completadas del mes: `pending` o `confirmed`), Ingresos estimados del mes (suma de precios de servicios dentro del mes seleccionado), Filtro por mes (`month=YYYY-MM`) en `GET /api/appointments`, Selector de mes (`<select>`) generado dinámicamente (pasados y futuros, ±12 meses) (+11 more)
 
-### Community 45 - "Servicio realizado y citas pendientes"
-Cohesion: 0.22
-Nodes (17): AddServiceDialog (Servicio realizado), DELETE /api/appointments/[id], GET /api/appointments?pendingOnly=1, /api/appointments/[id]/review, POST/GET /api/course-sessions, /api/course-sessions/[id]/enrollments, /api/purchases (POST/DELETE), appointments (tabla) (+9 more)
+### Community 49 - "Capturas de pago y códigos"
+Cohesion: 0.12
+Nodes (13): react/dom/client, DEFAULT_VIEWPORT, FakeResizeObserver, lightboxImage(), loadImage(), NATURAL, ObserverRecord, observers (+5 more)
 
-### Community 46 - "Permisos por administrador"
-Cohesion: 0.14
-Nodes (17): AdminShell, GET /api/activity-logs y /actors, PATCH /api/admins, GET /api/my-permissions, getPermissions(session), hasAnyPermission(session, keys), hasPermission(session, key), Expansion del permiso legacy settings (+9 more)
+### Community 50 - "Categorías de esmalte y agotado"
+Cohesion: 0.15
+Nodes (16): EditableAppointment, EditablePayment, EditPaymentDialog(), submit(), Props, tsToDateStr(), AmountPatch, CurrentAmounts (+8 more)
 
-### Community 47 - "MVP de reserva y muro"
+### Community 51 - "Cancelación hard-delete y reseñas"
+Cohesion: 0.19
+Nodes (12): dynamic, HomePage(), metadata, ReviewPage(), ReviewForm(), ReviewFormProps, DEFAULTS, getBrandSettings() (+4 more)
+
+### Community 52 - "Estado financiero de compras"
+Cohesion: 0.12
+Nodes (17): seqId determinista por orden cronológico, No usar date-fns; usar new Date + toLocaleDateString, Fechas en America/Caracas UTC-4 fijo, clientName (nombre real), dateFormatted DD/MM/AA, kind (Servicio/pago/abono), rate (tasa del día), seqId S00001/A00001/P00001 (+9 more)
+
+### Community 53 - "Edición de costo y saldo del CRM"
 Cohesion: 0.16
 Nodes (17): 3-Step Booking Wizard (service, date/time, photo+confirm), Inspiration Wall: Cursor-Paginated Grid with Filter Pills, appointment_photos Table (1:N Reference Photos), handleConfirm Hardening in BookingWizard (try/catch, finally reset), Dashboard Day/Week Calendar View with Reprogramar, Booking Step 3 Inspiration Model Picker, CompleteAppointmentDialog (Multi-Photo Final Upload), All Final Photos Auto-Published to the Wall (+9 more)
 
-### Community 48 - "UI de cuentas por pagar"
+### Community 54 - "Página de política de privacidad"
 Cohesion: 0.12
 Nodes (17): AccountsPayableContent.tsx (Por pagar, Pagos realizados, Bancos), NAV_ITEMS del layout admin (entradas Compras, Cuentas por pagar, Inventario, Financieros), FinancialsContent.tsx (P&L mensual con desglose por servicio y categoria), GET /api/financials/pnl?month=YYYY-MM, POST /api/supplier-payments (abono a factura y recálculo de estado), recomputeBillStatus() en src/lib/bills.ts (pending, partial, paid desde suma de pagos), SupplierPaymentDialog (registro de pago a proveedor en USD o Bs), GET /api/financials/pnl que devuelve recaudacion y produccion (+9 more)
 
-### Community 49 - "Capturas de pago y códigos"
+### Community 55 - "Landing pública y reseñas"
 Cohesion: 0.18
 Nodes (17): BalancesContent.tsx con pestana Pagos recibidos (aprobar o rechazar capturas), Capturas (foto) como evidencia: obligatorias en pagos a proveedores y recibos del cliente, El codigo de producto pasa a ser la PK de inventory_items y es distinto del codigo de barras, DELETE /api/payment-receipts/[id] (solo pending; borra el payment ligado), Spec Mejoras en compras, inventario, pagos recibidos y permisos (2026-08-11), Flujo: el admin aprueba o rechaza la captura y se inserta el pago en payments, Flujo: el cliente reporta su pago en Bs con captura desde su perfil, GET /api/payment-receipts (admin ve todas, cliente solo las suyas) (+9 more)
 
-### Community 50 - "Categorías de esmalte y agotado"
+### Community 56 - "Pasaporte de uñas del CRM"
 Cohesion: 0.20
 Nodes (17): El agotado es automatico (usesConsumed mayor o igual a maxUses) y manual (boton Marcar agotado), Tabla appointment_usage (uso de productos por cita, unico por cita e item), Categoria y subcategoria aplican solo a productos tipo esmalte, Si el codigo de producto viene vacio se genera ascendentemente con prefijo PRD, CompleteAppointmentDialog con seccion Productos usados (esmaltes) por categoria y subcategoria, Spec Codigo automatico, edicion de facturas, usos por cita y agotado (2026-08-27), Bug: PurchasesContent.openEdit no llamaba setShowForm y el dialogo de edicion nunca abria, InventoryContent.tsx con categoria, subcategoria, max usos, badge Agotado y Marcar agotado (+9 more)
 
-### Community 51 - "Cancelación hard-delete y reseñas"
-Cohesion: 0.14
-Nodes (16): Cancelling hard-deletes and archives a snapshot, Real product usage per appointment, appointment_usage table, /api/appointments endpoints (incl. pendingOnly=1), cancelled_appointments archive table, CompleteAppointmentDialog component, /api/inventory/items endpoints, inventory_items table (+8 more)
+### Community 57 - "UI de compras"
+Cohesion: 0.19
+Nodes (13): DELETE(), PATCH(), RouteParams, DELETE(), PATCH(), RouteParams, GET(), paidAtToDateStr() (+5 more)
 
-### Community 52 - "Estado financiero de compras"
+### Community 58 - "Utilidades del archivo de producción"
 Cohesion: 0.20
 Nodes (16): applyPaidToClient(userId) - totalRevenue = recaudado, /api/appointments/[id] (completar y cancelar), Backfill de completion_date / financial_status en datos heredados, CompleteAppointmentDialog (estado financiero y opcion dejar pendiente), service_purchases.completion_date (doble fecha vs payments.paid_at), computeFinancialStatus(totalPaid, price), src/lib/financial-status.ts, getOpenPurchases(userId) (+8 more)
 
-### Community 53 - "Edición de costo y saldo del CRM"
+### Community 59 - "Disponibilidad y slots"
 Cohesion: 0.18
 Nodes (16): PATCH /api/inventory/items/[id] (category, subcategory, maxUses), AddServiceDialog.tsx (cliente, servicio, fecha, precio editable y notas), applyCostAdjustment() en src/lib/inventory.ts (actualiza avg_cost y deja fila cost_adjust en el kardex), applyPaidToClient(userId) en src/lib/financial-status.ts (recalcula lo recaudado del cliente), Spec Tres features pequenos: reference opcional, servicio ya realizado y edicion de avg_cost (2026-08-28), EditCostDialog.tsx (nuevo costo y motivo obligatorio, minimo 3 caracteres), Feature 2 y el fix del INNER JOIN van en el mismo commit o el CRM queda roto en silencio, Fix critico: el INNER JOIN appointments dejaba fuera del saldo las compras sin cita (+8 more)
 
-### Community 54 - "Página de política de privacidad"
+### Community 60 - "Tablas de Auth.js y RISC"
+Cohesion: 0.13
+Nodes (6): drizzle/orm/better/sqlite3, vitest, READERS, TestDb, SeedUser, TestDb
+
+### Community 61 - "Layout admin y filtrado de permisos"
+Cohesion: 0.27
+Nodes (11): GET(), PUT(), CompleteRegistrationPage(), ProfilePage(), APP_SETTING_KEYS, AppSettingKey, getAppSetting(), isDuplicateDetectionEnabled() (+3 more)
+
+### Community 62 - "Handlers de rutas API y auditoría"
 Cohesion: 0.23
 Nodes (7): dynamic, PoliticasPage(), PRIVACY_POLICY_DEFAULTS, fmtDate(), renderPrivacyPolicy(), PRIVACY_POLICY_KEY, PrivacyPolicyValues
 
-### Community 55 - "Landing pública y reseñas"
-Cohesion: 0.22
-Nodes (10): dynamic, HomePage(), ReviewPage(), ReviewForm(), ReviewFormProps, DEFAULTS, getBrandSettings(), getSalonLogo() (+2 more)
+### Community 63 - "Seed de datos demo"
+Cohesion: 0.23
+Nodes (7): CondicionesPage(), dynamic, TERMS_OF_SERVICE_DEFAULTS, fmtDate(), renderTermsOfService(), TERMS_OF_SERVICE_KEY, TermsOfServiceValues
 
-### Community 56 - "Pasaporte de uñas del CRM"
+### Community 64 - "Endpoints de inventario y recetas"
+Cohesion: 0.33
+Nodes (13): GET(), buildProductionCaption(), dayKeyFormatter(), dayKeyFormatters, dayKeyFromTimestamp(), dayLabelFromKey(), escapeLikePattern(), foldSearchText() (+5 more)
+
+### Community 65 - "UI de inventario"
 Cohesion: 0.16
-Nodes (15): /api/appointments/[id]/photos, GET /api/gallery, appointment_photos (tabla), ClientCRMPanel, client.passportGroups (pasaporte de unas), client.photoGroups (referencias por cita), Propiedad de datos frente a marketplaces, Evitar fan-out usando services.name (+7 more)
+Nodes (11): Bloque de servicios futuros en BalancesContent, Filtro por defecto pending en balances UI, appointmentsFromItems(), BalanceClient, BalanceItem, BalancesContent(), openEditFromReceipt(), reviewReceipt() (+3 more)
 
-### Community 57 - "UI de compras"
+### Community 66 - "UI de inventario"
+Cohesion: 0.15
+Nodes (15): Archivo de producción (fotos finales de citas completadas), CRM de clientes, Cuentas por cobrar (balances), Cursos y servicios grupales (is_group), Fusionar clientes (admin + auto-servicio), Inventario con kardex y uso por servicio, Log de actividad (auditoría), Media privada (private-uploads) y /api/media (+7 more)
+
+### Community 67 - "Sincronización con Google Calendar"
 Cohesion: 0.15
 Nodes (10): Bill, CategoriesSection(), create(), Category, fmtDate(), PurchasesContent(), statusPill, Supplier (+2 more)
 
-### Community 58 - "Utilidades del archivo de producción"
-Cohesion: 0.36
-Nodes (12): GET(), buildProductionCaption(), dayKeyFormatter(), dayKeyFormatters, dayKeyFromTimestamp(), dayLabelFromKey(), escapeLikePattern(), foldSearchText() (+4 more)
+### Community 68 - "Condiciones de servicio"
+Cohesion: 0.15
+Nodes (6): GET(), BookingWizard(), changePreselected(), handleJoinWaitlist(), handleSlotSelect(), dateToDayStartTs()
 
-### Community 59 - "Disponibilidad y slots"
+### Community 69 - "Búsqueda sin acentos y archivo"
 Cohesion: 0.23
-Nodes (11): GET(), GET(), PUT(), generateSlots(), SlotInput, SlotTime, DEFAULT_WORKING_HOURS, getWorkingHoursAll() (+3 more)
+Nodes (10): CompleteRegistrationForm(), Props, levenshtein(), maskPhone(), MatchDb, MAX_NAME_CANDIDATES, NAME_MATCH_THRESHOLD, NameCandidate (+2 more)
 
-### Community 60 - "Tablas de Auth.js y RISC"
+### Community 70 - "Compras sin cita y cursos"
 Cohesion: 0.16
-Nodes (14): activity_logs (auditoria), /api/clients (GET/POST/PATCH/DELETE), POST /api/risc/events, /api/waitlist (GET/POST/PATCH/DELETE), account, session, verificationToken (tablas Auth.js), BookingWizard, CourseSessionDialog, Docs actualizadas en el mismo commit (+6 more)
+Nodes (14): Balances Filter by Month and Future Items, Changelog, Client Merge (Admin) with mergeClients, Duplicate Client Detection on Google Registration, Edit and Delete Approved Payments, Inventory Usage Counter (total_uses and uses_consumed), Keep a Changelog, Month Filter in Summary Tab (+6 more)
 
-### Community 61 - "Layout admin y filtrado de permisos"
-Cohesion: 0.20
-Nodes (14): src/app/(admin)/layout.tsx Server Component, AdminShell component (permission-filtered sidebar), src/lib/authz.ts (hasPermission, hasAnyPermission), Per-admin permission system, src/lib/permissions.ts (PERMISSION_KEYS, parseStoredPermissions), Fail-closed reading of stored admin permissions, Dual P&L: collection vs production, Fix: hydration error in the dashboard sidebar (+6 more)
-
-### Community 62 - "Handlers de rutas API y auditoría"
+### Community 71 - "Roles y promoción de admins"
 Cohesion: 0.16
-Nodes (9): next/server, GET(), nextAutoCode(), POST(), GET(), POST(), withPhotos(), GET() (+1 more)
+Nodes (14): covered_purchase_ids, RegisterPaymentDialog, allocateToPurchases, Enfoque C - Híbrido, clientDueUsd, covered_purchase_ids, Enfoque C — Híbrido, is_complementary (+6 more)
 
-### Community 63 - "Seed de datos demo"
+### Community 72 - "Movimientos de stock y recetas"
 Cohesion: 0.14
 Nodes (12): acrylicId, adminId, classicId, clientId, existingAdmin, existingAppts, existingBlockouts, existingClient (+4 more)
 
-### Community 64 - "Endpoints de inventario y recetas"
-Cohesion: 0.24
-Nodes (13): POST /api/inventory/items, appointment_usage (uso por cita), BillFormDialog, CompleteAppointmentDialog, EditCostDialog, InventoryContent, inventory_items (inventario), inventory_movements (kardex) (+5 more)
+### Community 73 - "Layout raíz y sesión"
+Cohesion: 0.22
+Nodes (13): InventoryImageViewer, POST /api/upload, PhotoLightbox, download button with slugified filename, fallback for missing/invalid photoUrl, inventory list/grid, inventory_items.photoUrl, keyboard navigation (Esc, arrows, +/-) (+5 more)
 
-### Community 65 - "UI de inventario"
-Cohesion: 0.18
-Nodes (8): InventoryItem, Movement, Service, UseLine, EditCostDialog(), Props, MovementDialog(), Props
+### Community 74 - "Configuración de NextAuth"
+Cohesion: 0.19
+Nodes (13): Implementation Plan: Inventory Specs, PhotoLightbox, Restock resets usesConsumed to 0, Category suggestions API + component, Image lightbox with zoom/pan/download, Phase 1: Max Uses Reset, createInventoryIn(), maxUses reset logic (+5 more)
 
-### Community 66 - "UI de inventario"
-Cohesion: 0.21
-Nodes (9): addUseLine(), BillFormDialog(), addItem(), submit(), BillPayload, fmtDateInput(), ItemLine, Props (+1 more)
+### Community 75 - "Enlace de cuenta Google"
+Cohesion: 0.19
+Nodes (10): next/font/google, next/headers, geistMono, geistSans, metadata, RootLayout(), SessionWrapper(), EMPTY (+2 more)
 
-### Community 67 - "Sincronización con Google Calendar"
-Cohesion: 0.32
-Nodes (12): syncAppointmentToGoogleCalendars(), createAppointmentAdminEvent(), createAppointmentClientEvent(), createEventOnPrimaryCalendar(), deleteAppointmentEvent(), deleteEventOnPrimaryCalendar(), fetchFreshGoogleToken(), getAdminUserId() (+4 more)
-
-### Community 68 - "Condiciones de servicio"
-Cohesion: 0.26
-Nodes (6): CondicionesPage(), dynamic, fmtDate(), renderTermsOfService(), TERMS_OF_SERVICE_KEY, TermsOfServiceValues
-
-### Community 69 - "Búsqueda sin acentos y archivo"
-Cohesion: 0.21
-Nodes (12): Accounts Receivable (/dashboard/balances), Client-side search in Accounts Receivable, fold() SQLite function (accent-insensitive SQL search), GalleryPublishControl component, Client-reported payment receipts with capture, /api/payment-receipts endpoints, payment_receipts table, Production photo archive tab (per day) (+4 more)
-
-### Community 70 - "Compras sin cita y cursos"
+### Community 76 - "Endpoints de tasa BCV"
 Cohesion: 0.23
-Nodes (12): Service already performed without appointment, course_enrollments table, Group course sessions with per-student enrollments, /api/course-sessions endpoints, Receivables are born at booking time, Delete purchases created without appointment, service_purchases.financial_status lifecycle, src/lib/financial-status.ts (recomputeFinancialStatus) (+4 more)
+Nodes (10): GET(), generateSlots(), maxContiguousMins(), overlaps(), SlotInput, SlotTime, at(), dayStartTs() (+2 more)
 
-### Community 71 - "Roles y promoción de admins"
-Cohesion: 0.27
-Nodes (12): ADMIN_EMAIL Sign-in Promotion to Admin, /dashboard/admin-users Management Page, /api/admins Superadmin-Only Route (GET/POST/DELETE), lib/authz.ts Helpers (isAdmin, isSuperAdmin, getSessionRole), Role-Based Admin Authorization Replaces ADMIN_EMAIL Checks, Doc Maintenance Rule (AGENTS.md + CHANGELOG.md + README.md), Middleware Reduced to a Login Gate, Multi-Admin System with Roles (+4 more)
+### Community 77 - "Fotos de cita y pasaporte"
+Cohesion: 0.31
+Nodes (10): isAdminPath(), PROXY_EXCLUDED_SEGMENTS, proxyPathExclusionPattern(), requiresAuth(), shouldRenderTracking(), TRACKING_SCOPE_HEADER, TRACKING_SCOPE_PUBLIC, trackingScopeFor() (+2 more)
 
-### Community 72 - "Movimientos de stock y recetas"
+### Community 78 - "Disponibilidad, slots y zona horaria"
+Cohesion: 0.17
+Nodes (10): Etiquetas de analítica: tracking_tags singleton editado solo por superadmin, snippet JS arbitrario ejecutado en el navegador, Autenticación: NextAuth v5 con Google Provider + Credentials (correo/contraseña) y RISC (Cross-Account Protection), Inventario y kardex: inventory_items, inventory_movements, service_products, uso por servicio, agotamiento por usos, Media privada: private-uploads/ fuera de public/, acceso por fila con GET /api/media/[kind]/[file], captura de transferencias y fotos de inventario, Modelo de Datos (Drizzle Schema) con tablas users, services, appointments, service_purchases, payments, inventory_items, etc., Nails App - Sistema de Gestión para Salón de Nail Design, Sistema de pagos y cuentas por cobrar: payments, payment_allocations, service_purchases con estado derivado (pending/partial/paid/void), Permisos de admins con claves (appointments, clients, balances, inventory, gallery, adminUsers, etc.) y superadmin (ADMIN_EMAIL) (+2 more)
+
+### Community 79 - "Cancelación y archivo"
 Cohesion: 0.21
 Nodes (12): applyManualMovement() en src/lib/inventory.ts (salida y ajuste manual de stock), estUsos = stock / suma de quantity_per_service (estimacion de duracion de producto), GET /api/inventory/items (stock, avgCost, stockValue, estUsos), InventoryContent.tsx (Existencias, Movimientos, Uso por servicio), Tabla inventory_items (catalogo de insumos con stock y avg_cost), MovementDialog (salida o ajuste de stock con motivo obligatorio), POST /api/inventory/items/[id]/movements (salida o ajuste de stock), PUT /api/service-products (reemplaza el mapeo de productos de un servicio) (+4 more)
 
-### Community 73 - "Layout raíz y sesión"
-Cohesion: 0.18
-Nodes (8): nextConfig, next, next/auth/react, next/font/google, geistMono, geistSans, metadata, SessionWrapper()
+### Community 80 - "Sidebar, OAuth y WhatsApp"
+Cohesion: 0.17
+Nodes (12): Estado financiero por servicio (diseño) — 2026-10-06, Fabiola Toussentt (2×$18, pagó $18 → paid/pending), Karen Chinchilla (2×$10, pagó $17 → partial), Valentina (2×$10 pagados contra 1×$10), GET /api/balances, POST /api/payments (recalcula), clientDueUsd(), computeFinancialStatus (+4 more)
 
-### Community 74 - "Configuración de NextAuth"
-Cohesion: 0.18
-Nodes (9): next/auth, next/auth/providers/facebook, next/auth/providers/google, { auth }, config, @auth/core/jwt, JWT, next-auth (+1 more)
+### Community 81 - "Escritura best-effort en Calendar"
+Cohesion: 0.38
+Nodes (10): syncAppointmentToGoogleCalendars(), createAppointmentAdminEvent(), createAppointmentClientEvent(), createEventOnPrimaryCalendar(), deleteAppointmentEvent(), deleteEventOnPrimaryCalendar(), fetchFreshGoogleToken(), getValidAccessToken() (+2 more)
 
-### Community 75 - "Enlace de cuenta Google"
+### Community 82 - "CRM y tarjetas de servicio"
+Cohesion: 0.29
+Nodes (9): Props, ReschedulePicker(), pickSlot(), getDatePartsInCaracas(), pad(), SALON_TZ, tsToLocalDateStr(), tsToLocalHHMM() (+1 more)
+
+### Community 83 - "Editor de permisos de admins"
 Cohesion: 0.23
 Nodes (9): LinkableDb, linkGoogleAccount(), LinkGoogleInput, LinkGoogleResult, createTestDb(), seedUser(), TestDb, UserRow (+1 more)
 
-### Community 76 - "Endpoints de tasa BCV"
-Cohesion: 0.20
-Nodes (11): GET/POST/DELETE /api/exchange-rate, GET /api/exchange-rate/backfill, GET /api/exchange-rate/current, GET /api/exchange-rate/refresh, backfillMissingRates, Precios y pagos en USD y VES, exchange_rates (tasa BCV del dia), getTodayRate (+3 more)
-
-### Community 77 - "Fotos de cita y pasaporte"
-Cohesion: 0.35
-Nodes (11): appointment_photos table (kind reference|final), Client CRM (/dashboard/clients), Editable client email in the CRM, ClientCRMPanel component, GET/PATCH/DELETE /api/clients/[id], Per-appointment photoGroups in the CRM panel, Nail passport in the CRM client panel, All final photos in the client portal (+3 more)
-
-### Community 78 - "Disponibilidad, slots y zona horaria"
-Cohesion: 0.25
-Nodes (11): src/lib/availability.ts (getOverlappingAppointments/Blockouts), Fix: BookingWizard dropped the slot minutes, Centralized Caracas timezone helpers, Fix: half-open [start, end) overlap semantics, ReschedulePicker component, 15-minute slot granularity, src/lib/slots.ts (generateSlots), src/lib/time.ts (SALON_TZ, tsToLocalDateStr) (+3 more)
-
-### Community 79 - "Cancelación y archivo"
-Cohesion: 0.24
-Nodes (11): deleteEventOnPrimaryCalendar, Google Calendar Event Cleanup Before Hard Delete, GET /api/appointments/cancelled Endpoint, cancelled_appointments Indices (client_id, cancelled_at), cancelled_appointments Audit Table, Completed Appointments Cannot Be Cancelled (400), Dashboard 'Canceladas' Tab and History Table, DELETE /api/appointments/[id] Handler (+3 more)
-
-### Community 80 - "Sidebar, OAuth y WhatsApp"
-Cohesion: 0.20
-Nodes (11): Dashboard Sidebar with Agenda + CRM + complete/cancel actions, Google Calendar Push on Booking Confirm, Google OAuth via NextAuth v5 + ADMIN_EMAIL, WhatsApp Deep Links via wa.me, Admin Roles, Google Calendar & Bug Fixes - Design Document, Root Cause: Auth.js v5 env var mismatch (AUTH_GOOGLE_ID), Maintenance Rule (AGENTS.md + CHANGELOG + README in same commit), /profile Shows Pending + Confirmed Appointments (+3 more)
-
-### Community 81 - "Escritura best-effort en Calendar"
-Cohesion: 0.25
-Nodes (11): Best-Effort Calendar Writes (booking never blocked by Google), calendar.ts Google Calendar Integration (create/update/delete per user), googleEventIdClient + googleEventIdAdmin (Mirror Events), OAuth Refresh Token Flow on account Table, Appointment Rescheduling (PATCH startTime), DELETE /api/appointments/[id] (Archive + Hard Delete), PATCH Rejects status='cancelled' (400), ProfileContent.handleCancel Switched to DELETE (+3 more)
-
-### Community 82 - "CRM y tarjetas de servicio"
-Cohesion: 0.24
-Nodes (11): ClientCRMPanel with Photo Carousel and Editable Contact, /api/clients CRUD (List, Create, Patch) for Admin, ClientsContent (/dashboard/clients), PhotoCarousel Component, ServiceCard Carousel of Service Photos (Home), Balance/Payments Section in ClientCRMPanel, RegisterPaymentDialog ($ or Bs with BCV rate), DashboardContent.handleCancel Switched to DELETE (+3 more)
-
-### Community 83 - "Editor de permisos de admins"
-Cohesion: 0.29
-Nodes (8): vitest, Admin, CONFIGURATION_PERMISSION_KEYS, expandLegacyPermissions(), parseStoredPermissions(), PERMISSION_KEYS, PERMISSION_LABELS, PermissionKey
-
 ### Community 84 - "Formulario de login"
-Cohesion: 0.22
-Nodes (4): LoginForm(), GoogleSignInButton(), GoogleSignInButtonProps, Variant
+Cohesion: 0.36
+Nodes (10): Filtro por mes, servicios futuros y correcciones en Cuentas por cobrar, Cálculo de fin de mes (último segundo del mes), Servicios futuros (start_time > fin_del_mes), Extensión de GET /api/balances con mes límite, futuro y DISTINCT, Filtro por mes límite (?month=YYYY-MM), Filtro de servicePurchases por start_time <= fin_del_mes, BalanceRow, GET() (+2 more)
 
 ### Community 85 - "Plan MVP de 6 fases"
 Cohesion: 0.20
-Nodes (11): Fase 1: Base de Datos y Seed, Fase 2: Autenticacion (NextAuth v5 + DrizzleAdapter), Fase 4: Wizard de Reserva (3 pasos), Fase 6: Portal de Cliente (/profile), Nails MVP 6-Phase Plan, NextAuth v5 Environment Variable Names, Post-MVP Out-of-Scope Improvements, /review/[id] Public Post-Appointment Review Form (+3 more)
+Nodes (11): Dashboard Sidebar with Agenda + CRM + complete/cancel actions, Google Calendar Push on Booking Confirm, Google OAuth via NextAuth v5 + ADMIN_EMAIL, WhatsApp Deep Links via wa.me, Admin Roles, Google Calendar & Bug Fixes - Design Document, Root Cause: Auth.js v5 env var mismatch (AUTH_GOOGLE_ID), Maintenance Rule (AGENTS.md + CHANGELOG + README in same commit), /profile Shows Pending + Confirmed Appointments (+3 more)
 
 ### Community 86 - "Seguridad de subidas"
-Cohesion: 0.20
-Nodes (10): Riesgos de dependencias aceptados a proposito, POST /api/upload, Exclusion deliberada de AVIF y SVG, Pineado exacto de next y eslint-config-next, detectImageType, Validacion de subidas por magic bytes, MAX_UPLOAD_BYTES (25 MB), next.config.ts (cabecera nosniff en /uploads) (+2 more)
+Cohesion: 0.25
+Nodes (11): Best-Effort Calendar Writes (booking never blocked by Google), calendar.ts Google Calendar Integration (create/update/delete per user), googleEventIdClient + googleEventIdAdmin (Mirror Events), OAuth Refresh Token Flow on account Table, Appointment Rescheduling (PATCH startTime), DELETE /api/appointments/[id] (Archive + Hard Delete), PATCH Rejects status='cancelled' (400), ProfileContent.handleCancel Switched to DELETE (+3 more)
 
 ### Community 87 - "CXC desde el agendado"
+Cohesion: 0.24
+Nodes (11): ClientCRMPanel with Photo Carousel and Editable Contact, /api/clients CRUD (List, Create, Patch) for Admin, ClientsContent (/dashboard/clients), PhotoCarousel Component, ServiceCard Carousel of Service Photos (Home), Balance/Payments Section in ClientCRMPanel, RegisterPaymentDialog ($ or Bs with BCV rate), DashboardContent.handleCancel Switched to DELETE (+3 more)
+
+### Community 88 - "Permisos granulares por módulo"
+Cohesion: 0.29
+Nodes (7): allocateToPurchases(), AllocationPayment, AllocationPurchase, comparePayments(), comparePurchases(), PurchaseAllocation, round2()
+
+### Community 89 - "Pruebas de auditoría y conexión"
 Cohesion: 0.29
 Nodes (10): GET /api/balances (deuda + items), BalancesContent (desglose por item + filtro por estado financiero), CXC desde el agendado (la deuda nace al reservar), Desacople Evento (appointments) vs Transaccion Economica (service_purchases), Plan: Cursos grupales + CXC desde el agendado + P&L base de caja, profile/page.tsx (statementItems y balanceUsd no-void), ProfileContent (Mi estado de cuenta), service_purchases.financial_status (pending|partial|paid|void) (+2 more)
 
-### Community 88 - "Permisos granulares por módulo"
+### Community 90 - "Agenda del día y semana"
 Cohesion: 0.27
 Nodes (10): AdminUsersContent.tsx (editor de permisos con checkboxes por modulo), canAdjustInventory(session) (permiso extra para ajustes de stock), getPermissions(session) en src/lib/authz.ts, hasPermission(session, perm) en src/lib/authz.ts, La navegacion del dashboard se filtra en el servidor segun los permisos del admin, PATCH /api/admins (guarda users.permissions del admin seleccionado), Los permisos NO van en el token JWT: hasPermission consulta la DB por request, users.permissions es un JSON array; null o vacio equivale a acceso total para no bloquear admins existentes (+2 more)
 
-### Community 89 - "Pruebas de auditoría y conexión"
-Cohesion: 0.20
-Nodes (6): better/sqlite3, drizzle/orm/better/sqlite3, db, sql, statements, TestDb
+### Community 91 - "Diseño MVP de 5 tablas"
+Cohesion: 0.29
+Nodes (10): activity_logs, BalancesContent, clientDueUsd, Editar y borrar pagos aprobados, EditPaymentDialog, payment_allocations, payment_receipts, payments (+2 more)
 
-### Community 90 - "Agenda del día y semana"
+### Community 92 - "Overrides de dependencias"
+Cohesion: 0.36
+Nodes (9): createInventoryIn(), Fresh maxUses cycle per batch, inventory_items table schema, Inventory Max Uses Reset on Restock, isExhausted, maxUses, recordUsage(), Stock accumulation on restock (+1 more)
+
+### Community 93 - "Página de actividad y guardas"
+Cohesion: 0.24
+Nodes (8): ACTION_LABELS, ACTION_STYLES, ActivityItem, ActivityLogContent(), ENTITY_LABELS, formatDate(), FragmentRow(), ActivityPage()
+
+### Community 94 - "UI de inventario"
 Cohesion: 0.22
 Nodes (5): CompletedAppointmentDialog(), Props, FinalPhoto, GalleryPublishControl(), Props
 
-### Community 91 - "Diseño MVP de 5 tablas"
+### Community 95 - "UI de servicios"
+Cohesion: 0.38
+Nodes (7): InventoryImageViewer(), InventoryImageViewerProps, fileExtension(), isSameOriginUrl(), KNOWN_EXTENSIONS, photoDownloadName(), slugifyPhotoName()
+
+### Community 96 - "MVP de panel y permisos"
+Cohesion: 0.31
+Nodes (9): BalancesContent Component, Balances Endpoint /api/balances, Chronological Combined Table View, clientDueUsd Function, Movement Kind Derivation, payment_allocations Table, payments Table, service_purchases Table (+1 more)
+
+### Community 97 - "Estrategia de verificación"
 Cohesion: 0.28
 Nodes (9): Nails MVP - Design Document, Core 5-Table Schema (users, services, appointments, waitlist, blockouts), Folder Structure (route groups public/client/admin), Configurable Salon Name (NEXT_PUBLIC_SALON_NAME), MVP Tech Stack (Next.js 15, Drizzle SQLite, NextAuth v5), service_photos Table (Photos per Service), ServicesContent with Per-Service Photo Manager, DELETE /api/services/[id] (In-Use Guard) (+1 more)
 
-### Community 92 - "Overrides de dependencias"
+### Community 98 - "Slots, blockouts y horario"
+Cohesion: 0.22
+Nodes (9): Bug 2: cita con complementarios duplica filas, Bug 1: curso grupal con N alumnos duplica tarjetas, Estrategia A: GROUP BY con group_concat, Estrategia B: subquery correlacionada con DISTINCT, Estrategia C: segunda query + fusión en JS (elegida), Invariante: una fila por cita, leftJoin a service_purchases en GET /api/appointments, service_purchases fan-out en lectura de citas (+1 more)
+
+### Community 99 - "API de cuentas por cobrar"
 Cohesion: 0.22
 Nodes (8): name, overrides, brace-expansion@<1.1.18, brace-expansion@>=5.0.0 <5.0.9, js-yaml, nanoid, private, version
 
-### Community 93 - "Página de actividad y guardas"
-Cohesion: 0.42
-Nodes (7): Page(), DELETE(), GET(), PATCH(), POST(), isSuperAdmin(), isPermissionKey()
-
-### Community 96 - "MVP de panel y permisos"
+### Community 100 - "UI de actividad y condiciones"
 Cohesion: 0.22
-Nodes (9): Cancelar cita como hard delete con archivo en cancelled_appointments, ClientCRMPanel (tech_notes, stats, WhatsApp), Fase 3: Landing Publica y Muro de Inspiracion, Fase 5: Dashboard Admin (agenda, CRM, completar/cancelar/reprogramar), gallery Permission Key, Admin Pre-seeding of the Gallery Wall (gallery_photos), paymentApproval Permission for Client Payment Receipts, Sistema de Permisos (next stage) (+1 more)
+Nodes (7): next/auth, next/auth/providers/facebook, next/auth/providers/google, @auth/core/jwt, JWT, next-auth, Session
 
-### Community 97 - "Estrategia de verificación"
-Cohesion: 0.25
-Nodes (8): Verification Strategy Without a Test Runner, Removal of POST /api/appointments/[id]/cancel Route, Doc Maintenance Rule Applied to the Cancellation Change, Cancellation as Hard Delete with Archived Snapshot, PATCH Guard Rejecting status='cancelled', Verification Strategy Without a Test Runner, Soft Delete (status='cancelled') Removal, Pending Per-Module Authorization Tests (no test framework installed)
+### Community 101 - "Editor de navegación pública"
+Cohesion: 0.33
+Nodes (7): ClientLayout(), getBrandData(), getNavItems(), getBrandData(), getNavItems(), PublicLayout(), Header()
 
-### Community 98 - "Slots, blockouts y horario"
+### Community 102 - "Helpers de Calendar por cita"
 Cohesion: 0.32
 Nodes (8): slots.ts Pure Availability Function, availability.ts isSlotAvailable (Single Source of Truth), BlockoutDialog, /api/blockouts CRUD (No Available Time Blocks), NewAppointmentDialog (Walk-in Booking), slots.ts generateSlots + getWorkingHoursForDate, Admin-Created Appointments for Walk-ins (clientId field), working_hours Table (Per Weekday Open/Close)
 
-### Community 99 - "API de cuentas por cobrar"
+### Community 103 - "Esquema del P&L"
 Cohesion: 0.39
 Nodes (8): GET /api/balances (Clients with balanceUsd > 0), BalancesContent (/dashboard/balances), Payment Section inside CompleteAppointmentDialog, Live Balance Rule (no separate accounting ledger), payments Table (Accounts Receivable Payments), /api/payments CRUD (Admin), service_purchases.service_price as Balance Basis, Orphan Payments Allowed (appointment_id -> NULL)
 
-### Community 100 - "UI de actividad y condiciones"
+### Community 104 - "Editor de horario"
+Cohesion: 0.25
+Nodes (8): Backups & Restore System, Drizzle Schema Backups, Google Drive Integration, Manual / Automatic Backups, Multiplatform Node Core, Backups Permission, Restoration with Confirmation, Route Validation & Audit
+
+### Community 105 - "Reprogramar citas"
+Cohesion: 0.25
+Nodes (8): allocateToPurchases, db:backfill:allocations, Fabiola / Wanda correction cases, FIFO Allocation Rule, payment_allocations table, recomputeFinancialStatus, service_purchases derived financial_status, statusFromAllocated
+
+### Community 106 - "Formulario legal del admin"
+Cohesion: 0.25
+Nodes (8): GET /api/payments, BalancesContent, Pestaña Pagos cargados por admin en Balances, /dashboard/balances, DELETE /api/payments/[id], PATCH /api/payments/[id], balances permission, service_purchases allocaciones
+
+### Community 107 - "UI de actividad y condiciones"
 Cohesion: 0.29
-Nodes (7): ACTION_LABELS, ACTION_STYLES, ActivityItem, ActivityLogContent(), ENTITY_LABELS, formatDate(), FragmentRow()
+Nodes (8): BalancesContent (UI de mes, bloque futuros, orden filtro, texto), Filtro de cuentas por cobrar por mes, futureItems (servicios futuros del usuario), monthFilter (filtro por mes límite YYYY-MM), GET /api/balances (agrega monthFilter, futureItems, corrige unpaid), SQL startTime <= endOfMonth(<param>), statusFilter por defecto 'pending' y orden de botones, Corrección de unpaidAppointments con DISTINCT appointment_id
 
-### Community 102 - "Helpers de Calendar por cita"
-Cohesion: 0.43
-Nodes (7): Appointment-Specific Calendar Helpers (client + admin events), Appointment Routes Calendar Sync Wiring, createEventOnPrimaryCalendar, getValidAccessToken Refresh Flow, lib/calendar.ts Google Calendar v3 Client, appointments.google_event_id_client / google_event_id_admin, updateEventOnPrimaryCalendar
+### Community 108 - "API de ajustes legales"
+Cohesion: 0.29
+Nodes (5): defaultMonth, FinancialsContent(), PnLBreakdownItem, PnLResult, FinancialsPage()
 
-### Community 103 - "Esquema del P&L"
+### Community 109 - "API de condiciones de servicio"
+Cohesion: 0.25
+Nodes (4): Day, DAY_LABELS, SettingsContent(), TIME_OPTIONS
+
+### Community 110 - "API de ajustes de marca"
+Cohesion: 0.25
+Nodes (6): Client, CourseSessionDialog(), submit(), Props, Service, Slot
+
+### Community 111 - "Diálogos de blockout"
 Cohesion: 0.43
 Nodes (7): schema.bills + expenseCategories (gastos), GET /api/financials/pnl, FinancialsContent (paneles Recaudacion y Produccion), getPnL(month) (src/lib/financials.ts), schema.payments (paid_at, amountUsd), P&L Produccion (devengado, por completion_date), P&L Recaudacion (base de caja, por payments.paid_at)
 
-### Community 104 - "Editor de horario"
+### Community 112 - "Feature de audit log"
 Cohesion: 0.29
-Nodes (4): Day, DAY_LABELS, SettingsContent(), TIME_OPTIONS
+Nodes (7): Fix de fan-out de service_purchases (sin LEFT JOIN), PurchaseSummaryItem, PurchaseSummaryRow, remainingCombination, RemainingPurchase, DELETE /api/appointments/[id]/services, Quitar servicio suelto sin cancelar cita
 
-### Community 105 - "Reprogramar citas"
-Cohesion: 0.40
-Nodes (6): AppointmentCard onReschedule Prop, appointments Indices (client_id, start_time), Dashboard Day/Week Calendar View (DashboardContent), Client Profile Upcoming Appointments Section, ReschedulePicker Modal (ReschedulePicker.tsx), America/Caracas Timezone and es-ES UI Constraint
+### Community 113 - "Fotos de cita 1:N"
+Cohesion: 0.29
+Nodes (7): Selector de citas sin pagos vinculados — Implementation Plan, appointmentId, fetch /api/balances, fetch /api/payments, POST /api/payments, RegisterPaymentDialog, Selector de citas sin pagos vinculados
 
-### Community 106 - "Formulario legal del admin"
+### Community 114 - "Guardas de Patch de cita"
+Cohesion: 0.43
+Nodes (7): GET /api/inventory/items/categories, CategoryChips Component, Client-side Search Experience (tag input), DISTINCT SQL Queries for Categories/Subcategories, Prevent Obvious Duplicates (case/accent insensitive), Inventory Category/Subcategory Suggestions on Create/Edit, Normalization with foldSearchText
+
+### Community 116 - "Kardex y costo promedio"
+Cohesion: 0.48
+Nodes (5): createMergeTestDb(), TestDb, seedClient(), seedService(), setup()
+
+### Community 117 - "Configuración de ESLint"
+Cohesion: 0.33
+Nodes (5): cols, Database, db, hasCol, tables
+
+### Community 118 - "Editor de permisos de admins"
+Cohesion: 0.33
+Nodes (5): colInfo, Database, db, hasCol, row
+
+### Community 119 - "UI de inventario"
+Cohesion: 0.33
+Nodes (6): allocateToPurchases, db:backfill:allocations script, FIFO allocation engine, allocatePayments reference, recomputeFinancialStatus, service_purchases financial_status
+
+### Community 121 - "Scraper de la tasa BCV"
 Cohesion: 0.33
 Nodes (3): EMPTY, LegalContent(), Values
 
-### Community 107 - "UI de actividad y condiciones"
+### Community 122 - "Scripts de seed y comandos"
 Cohesion: 0.33
 Nodes (3): EMPTY, TermsContent(), Values
 
-### Community 108 - "API de ajustes legales"
+### Community 124 - "Utilidades de formato"
 Cohesion: 0.40
 Nodes (4): GET(), optStr(), PUT(), PutBody
 
-### Community 109 - "API de condiciones de servicio"
+### Community 125 - "Navegación pública editable"
 Cohesion: 0.40
 Nodes (4): GET(), optStr(), PUT(), PutBody
 
-### Community 110 - "API de ajustes de marca"
-Cohesion: 0.47
-Nodes (4): DEFAULTS, GET(), getAll(), PUT()
-
-### Community 111 - "Diálogos de blockout"
+### Community 126 - "Tabla legal_settings"
 Cohesion: 0.40
-Nodes (5): BlockoutDialog, blockouts (tabla), NewAppointmentDialog, SettingsContent, working_hours (tabla)
+Nodes (4): cols, Database, db, hasCol
 
-### Community 112 - "Feature de audit log"
-Cohesion: 0.50
-Nodes (5): User activity log (audit trail), GET /api/activity-logs (+ /actors), activity_logs table, src/lib/audit.ts (logActivity), Feature: activity log with filters and pagination
-
-### Community 113 - "Fotos de cita 1:N"
-Cohesion: 0.50
-Nodes (5): appointment_photos 1:N Table, POST /api/appointments Multi-Photo Create, BookingWizard Multi-Photo Upload and Submit Hardening, Cascade of service_purchases and appointment_photos on Delete, Cancellation Snapshot from service_purchases and appointment_photos
-
-### Community 114 - "Guardas de Patch de cita"
+### Community 127 - "Migración brand_settings"
 Cohesion: 0.40
 Nodes (5): PATCH /api/appointments/[id], Guarda: no cancelar citas completed/cancelled (400), Smoke test manual del dev server (Task 9), Verificacion por typecheck + lint + smoke manual (repo sin tests), Verificacion manual final (dev server) + build
 
-### Community 115 - "API de administradores"
+### Community 128 - "Migración nav_items"
+Cohesion: 0.40
+Nodes (5): Combinaciones de servicios (principal + complementarios), Servicio complementario, maxContiguousMins, Servicio principal, resolveBookingServices
+
+### Community 129 - "Migración risc_events"
+Cohesion: 0.50
+Nodes (5): /api/backup/run (POST) ejecución manual con spawn, src/lib/backup-manifest.ts (manifest.json y latest.json), scripts/backup/lib/db-backup.ts (better-sqlite3.backup), scripts/backup/lib/files-copy.ts (copiar uploads completos), scripts/backup/backup-runner.ts (ejecución manual/scheduled)
+
+### Community 130 - "Configuración de Drizzle Kit"
+Cohesion: 0.40
+Nodes (5): /api/backup/settings (GET/PUT) ajustes singleton, backup_settings (singleton schema de ajustes de respaldo), permiso backups (PERMISSION_KEYS / guard auth), AdminUsersContent.tsx (modificado con pestaña Respaldar/restaurar), BackupRestoreSection.tsx (estado, manual, config, historial, modal)
+
+### Community 131 - "Dependencia tsx"
+Cohesion: 0.40
+Nodes (5): Pestaña Pagos cargados por admin en Balances, BalancesContent, EditPaymentDialog, GET /api/payments, Reparto (appliedUsd / creditUsd / kind / allocations)
+
+### Community 132 - "Tipos de React DOM"
 Cohesion: 0.70
 Nodes (5): /api/admins Routes (GET, POST, DELETE) - Superadmin Only, authz.ts Helpers (getSessionUserRole, isAdmin, isSuperAdmin), Middleware vs. Server-Component Authorization Decision, users.role Column (client | admin), Movement Count Guard (appointments, payments, waitlist)
 
-### Community 116 - "Kardex y costo promedio"
+### Community 133 - "Configuración de PostCSS"
 Cohesion: 0.50
 Nodes (5): createInventoryIn() en src/lib/inventory.ts (entrada con recálculo de costo promedio), DELETE /api/bills/[id] (revierte el stock de la factura si no tiene pagos), Inventario nivel 2: kardex + costo promedio ponderado, Tabla inventory_movements (kardex: in, out, adjust), reverseBillMovements() en src/lib/inventory.ts (revierte entradas in de una factura)
 
-### Community 117 - "Configuración de ESLint"
+### Community 134 - "Skill graphify"
+Cohesion: 0.50
+Nodes (5): Decision - service_purchases es 1:N y cada lectura debe hablar de una cita con N servicios, Feature 1 - summarizePurchases expone los items de la cita, Feature 2 - Portal de cliente: una fila por cita, Feature 3 - DELETE /api/appointments/[id]/services?purchaseId=, Feature 4 - UI para quitar un servicio
+
+### Community 135 - "Reglas de PowerShell en Windows"
+Cohesion: 0.50
+Nodes (5): Citas sin pagos vinculados (appointments con payments.appointment_id vacío), Enfoque A (diseño aprobado), POST /api/payments con appointmentId, RegisterPaymentDialog (archivo modificado), Selector de citas sin pagos vinculados en RegisterPaymentDialog
+
+### Community 136 - "Formulario de registro completo"
 Cohesion: 0.40
 Nodes (4): eslintConfig, eslint/config, eslint/config/next/core/web/vitals, eslint/config/next/typescript
 
-### Community 119 - "UI de inventario"
-Cohesion: 0.60
-Nodes (3): InventorySearchItem, matchesInventoryItem(), normalizeSearchText()
+### Community 138 - "Servicios ordenados por precio"
+Cohesion: 0.80
+Nodes (3): DEV_FALLBACK_ORIGIN, normalizeSiteUrl(), resolveSiteUrl()
 
-### Community 120 - "Seed base de datos"
+### Community 139 - "Spec de muro y CRM"
+Cohesion: 0.50
+Nodes (3): Database, db, row
+
+### Community 140 - "Spec de walk-ins y horario"
+Cohesion: 0.50
+Nodes (3): db, rows, sqlite3
+
+### Community 141 - "Spec de borrado duro"
+Cohesion: 0.50
+Nodes (4): /api/backup/restore (POST) restauración con confirmación RESTAURAR, scripts/backup/lib/files-restore.ts (restaurar uploads sobrescribiendo), scripts/backup/restore-runner.ts (restauración con validación), Validación de rutas sin .. fuera de base backups
+
+### Community 142 - "Migración 0002"
 Cohesion: 0.50
 Nodes (3): categoryNames, existingCategories, services
 
-### Community 121 - "Scraper de la tasa BCV"
+### Community 143 - "Migración 0004"
+Cohesion: 0.67
+Nodes (3): No ejecutar db:setup ni migraciones, src/app/api/balances/route.ts, Tarea 1: Generar seqId y formatear date en endpoint
+
+### Community 144 - "Migración 0011"
+Cohesion: 0.67
+Nodes (3): /api/backup/test-drive (POST) verificación rclone, driveScope configurable (db | dbImages) para rclone, scripts/backup/lib/rclone.ts (wrapper rclone con timeout y captura)
+
+### Community 145 - "Migración legal_content"
 Cohesion: 1.00
 Nodes (3): bcv.ts fetchBcvRate (HTML scrape of bcv.org.ve), exchange_rates Table (Daily BCV Rate Cache), getTodayRate (Cache-or-Scrape)
 
-### Community 122 - "Scripts de seed y comandos"
-Cohesion: 0.67
-Nodes (3): Seed scripts (db:seed:client, db:seed:finance, db:seed:privacy), Useful npm commands (db:generate, db:migrate, lint, tsc), Demo data (clienta@email.com, ADMIN_EMAIL superadmin)
-
 ## Ambiguous Edges - Review These
-- `dayKeyFromTimestamp (src/lib/production-photos.ts)` → `src/lib/zoom.ts (matematica de zoom y pan)`  [AMBIGUOUS]
-  agents.md · relation: semantically_similar_to
 - `getTodayRate()` → `GET /api/exchange-rate (tasa del dia)`  [AMBIGUOUS]
   docs/superpowers/plans/2026-08-08-admin-appointments-receivables.md · relation: conceptually_related_to
 - `getTodayRate()` → `GET/POST /api/payments`  [AMBIGUOUS]
@@ -739,15 +904,13 @@ Nodes (3): Seed scripts (db:seed:client, db:seed:finance, db:seed:privacy), Usef
   docs/superpowers/specs/2026-09-23-activity-log-design.md · relation: conceptually_related_to
 
 ## Knowledge Gaps
-- **515 isolated node(s):** ``blockouts``, ``verificationToken``, ``exchange_rates``, ``working_hours``, ``_inv_map`` (+510 more)
+- **646 isolated node(s):** `Database`, `db`, `cols`, `hasCol`, `Database` (+641 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **24 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **51 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **What is the exact relationship between `dayKeyFromTimestamp (src/lib/production-photos.ts)` and `src/lib/zoom.ts (matematica de zoom y pan)`?**
-  _Edge tagged AMBIGUOUS (relation: semantically_similar_to) - confidence is low._
 - **What is the exact relationship between `getTodayRate()` and `GET /api/exchange-rate (tasa del dia)`?**
   _Edge tagged AMBIGUOUS (relation: conceptually_related_to) - confidence is low._
 - **What is the exact relationship between `getTodayRate()` and `GET/POST /api/payments`?**
@@ -760,3 +923,5 @@ _Questions this graph is uniquely positioned to answer:_
   _Edge tagged AMBIGUOUS (relation: references) - confidence is low._
 - **What is the exact relationship between `legalSettings (legal_settings) Singleton Table` and `AuditEntity Union Type (23 Module Names)`?**
   _Edge tagged AMBIGUOUS (relation: conceptually_related_to) - confidence is low._
+- **Why does `react` connect `Configuración de TypeScript` to `Permisos, navegación y cuentas por cobrar`, `Handlers de rutas API y auditoría`, `Archivo de producción de fotos`, `Cursos grupales y CXC por alumno`, `Handlers de rutas API y auditoría`, `Script de rebuild de graphify`, `Rutas admin y registro de uso`, `Seed de datos financieros`, `Cuentas por pagar y P&L`, `Agenda del día y semana`, `Dependencias de producción`, `Sesiones de curso`, `Scripts npm`, `Capturas de pago y códigos`, `Categorías de esmalte y agotado`, `Cancelación hard-delete y reseñas`, `UI de inventario`, `Sincronización con Google Calendar`, `Búsqueda sin acentos y archivo`, `CRM y tarjetas de servicio`, `Página de actividad y guardas`, `UI de inventario`, `UI de servicios`, `API de ajustes legales`, `API de condiciones de servicio`, `API de ajustes de marca`, `Seed base de datos`, `Scraper de la tasa BCV`, `Scripts de seed y comandos`?**
+  _High betweenness centrality (0.048) - this node is a cross-community bridge._
